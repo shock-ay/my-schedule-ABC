@@ -556,6 +556,10 @@
       width: 100%;
       min-width: 0;
     }
+    .pattern-name-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+    }
     .pattern-name-input:hover,
     .pattern-name-input:focus {
       border-color: #cbd5e1;
@@ -1264,7 +1268,7 @@
         <div class="pattern-header-row">
           <div class="pattern-title-wrap">
             <span class="pattern-badge a">A</span>
-            <input type="text" id="labelInputA" class="pattern-name-input" value="Aパターン" aria-label="Aパターン名称">
+            <input type="text" id="labelInputA" class="pattern-name-input" value="" placeholder="Aパターン" aria-label="Aパターン名称">
           </div>
           <div class="pattern-header-actions">
             <span class="pattern-meta" id="metaA">0件 / 0h</span>
@@ -1290,7 +1294,7 @@
         <div class="pattern-header-row">
           <div class="pattern-title-wrap">
             <span class="pattern-badge b">B</span>
-            <input type="text" id="labelInputB" class="pattern-name-input" value="Bパターン" aria-label="Bパターン名称">
+            <input type="text" id="labelInputB" class="pattern-name-input" value="" placeholder="Bパターン" aria-label="Bパターン名称">
           </div>
           <div class="pattern-header-actions">
             <span class="pattern-meta" id="metaB">0件 / 0h</span>
@@ -1316,7 +1320,7 @@
         <div class="pattern-header-row">
           <div class="pattern-title-wrap">
             <span class="pattern-badge c">C</span>
-            <input type="text" id="labelInputC" class="pattern-name-input" value="Cパターン" aria-label="Cパターン名称">
+            <input type="text" id="labelInputC" class="pattern-name-input" value="" placeholder="Cパターン" aria-label="Cパターン名称">
           </div>
           <div class="pattern-header-actions">
             <span class="pattern-meta" id="metaC">0件 / 0h</span>
@@ -1495,8 +1499,17 @@
       return COLOR_PALETTE_10.find(c => c.id === colorId) || COLOR_PALETTE_10.find(c => c.id === 'ao') || COLOR_PALETTE_10[0];
     }
 
+    function getDefaultPatternName(key) {
+      return `${key}パターン`;
+    }
+
+    function getDisplayPatternName(key) {
+      const val = (patternNames[key] || '').trim();
+      return val || getDefaultPatternName(key);
+    }
+
     let patternsData = { A: [], B: [], C: [] };
-    let patternNames = { A: 'Aパターン', B: 'Bパターン', C: 'Cパターン' };
+    let patternNames = { A: '', B: '', C: '' };
     let alarmEnabled = { A: true, B: true, C: true };
     let snippets = [];
 
@@ -1612,7 +1625,7 @@
     function sendSystemNotification(alarm) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return false;
       try {
-        const pName = patternNames[alarm.patternKey] || `${alarm.patternKey}パターン`;
+        const pName = getDisplayPatternName(alarm.patternKey);
         const nextLine = alarm.nextEvent
           ? `\n▶ 次の予定：${alarm.nextEvent.start}〜${alarm.nextEvent.end} ${alarm.nextEvent.title}`
           : '\n▶ 次の予定：なし';
@@ -1928,12 +1941,12 @@
       try {
         const names = JSON.parse(localStorage.getItem(STORAGE_PATTERN_NAMES) || '{}');
         patternNames = {
-          A: names.A || 'Aパターン',
-          B: names.B || 'Bパターン',
-          C: names.C || 'Cパターン'
+          A: names.A ? String(names.A) : '',
+          B: names.B ? String(names.B) : '',
+          C: names.C ? String(names.C) : ''
         };
       } catch (e) {
-        patternNames = { A: 'Aパターン', B: 'Bパターン', C: 'Cパターン' };
+        patternNames = { A: '', B: '', C: '' };
       }
 
       try {
@@ -1972,13 +1985,17 @@
 
     function syncPatternStateUI() {
       PATTERN_KEYS.forEach(key => {
-        document.getElementById(`labelInput${key}`).value = patternNames[key];
+        const inputEl = document.getElementById(`labelInput${key}`);
+        inputEl.placeholder = getDefaultPatternName(key);
+        if (document.activeElement !== inputEl) {
+          inputEl.value = patternNames[key] || '';
+        }
       });
 
       const sel = document.getElementById('applySnippetPattern');
-      sel.options[0].textContent = patternNames.A;
-      sel.options[1].textContent = patternNames.B;
-      sel.options[2].textContent = patternNames.C;
+      sel.options[0].textContent = getDisplayPatternName('A');
+      sel.options[1].textContent = getDisplayPatternName('B');
+      sel.options[2].textContent = getDisplayPatternName('C');
 
       PATTERN_KEYS.forEach(key => {
         const isOn = Boolean(alarmEnabled[key]);
@@ -2054,7 +2071,7 @@
           eMin = free.end;
           adjustedNote = '<br><span style="color:#b45309;font-weight:700;">※指定枠が埋まっていたため、空き枠へ自動調整しました。</span>';
         } else {
-          showToast(`${patternNames[targetPatternKey]} に空き枠がありません`);
+          showToast(`${getDisplayPatternName(targetPatternKey)} に空き枠がありません`);
           return;
         }
       }
@@ -2069,7 +2086,7 @@
 
       const relationText = (sourcePatternKey === targetPatternKey)
         ? '同じパターン内へ複製'
-        : `${escapeHTML(patternNames[sourcePatternKey])} → ${escapeHTML(patternNames[targetPatternKey])} へ複製`;
+        : `${escapeHTML(getDisplayPatternName(sourcePatternKey))} → ${escapeHTML(getDisplayPatternName(targetPatternKey))} へ複製`;
 
       document.getElementById('dragCloneSummary').innerHTML = `
         <strong>操作：</strong>${relationText}<br>
@@ -2162,7 +2179,7 @@
           `;
 
         banner.innerHTML = `
-          <span class="alarm-banner-badge" style="background:${theme.border}; color:#ffffff;">⏰ 終了時刻アラーム（${escapeHTML(patternNames[alarm.patternKey])}）</span>
+          <span class="alarm-banner-badge" style="background:${theme.border}; color:#ffffff;">⏰ 終了時刻アラーム（${escapeHTML(getDisplayPatternName(alarm.patternKey))}）</span>
           <div class="alarm-banner-title" style="color:${theme.text};">${escapeHTML(alarm.title)}</div>
           <div class="alarm-banner-sub" style="color:${theme.text};">${escapeHTML(alarm.start)} 〜 ${escapeHTML(alarm.end)} が終了しました</div>
           ${nextBlockHtml}
@@ -2314,7 +2331,7 @@
                 patternsData[key] = parsed.patterns[key];
                 loadedPatterns = true;
               }
-              if (parsed.patternNames && typeof parsed.patternNames === 'object' && parsed.patternNames[key]) {
+              if (parsed.patternNames && typeof parsed.patternNames === 'object' && parsed.patternNames[key] !== undefined) {
                 patternNames[key] = String(parsed.patternNames[key]);
               }
             });
@@ -2728,7 +2745,7 @@
       editingEventId = id;
       editingEventColor = getColorTheme(ev.color).id;
 
-      document.getElementById('editEventModalTitle').textContent = `${patternNames[patternKey]} のスケジュールを編集`;
+      document.getElementById('editEventModalTitle').textContent = `${getDisplayPatternName(patternKey)} のスケジュールを編集`;
       document.getElementById('editStart').value = ev.start;
       document.getElementById('editEnd').value = ev.end;
       document.getElementById('editTitle').value = ev.title || '';
@@ -2765,7 +2782,7 @@
           title: titleEl.value
         })) {
           titleEl.value = '';
-          showToast(`${patternNames[patternKey]}（${startEl.value}〜${endEl.value}）に追加しました`);
+          showToast(`${getDisplayPatternName(patternKey)}（${startEl.value}〜${endEl.value}）に追加しました`);
         }
       };
 
@@ -2781,10 +2798,10 @@
     function clearPattern(patternKey) {
       const list = patternsData[patternKey] || [];
       if (!list.length) {
-        showToast(`${patternNames[patternKey]} はすでに空です`);
+        showToast(`${getDisplayPatternName(patternKey)} はすでに空です`);
         return;
       }
-      if (!confirm(`${patternNames[patternKey]} の予定（${list.length}件）をすべて削除しますか？`)) {
+      if (!confirm(`${getDisplayPatternName(patternKey)} の予定（${list.length}件）をすべて削除しますか？`)) {
         return;
       }
       list.forEach(ev => clearAlarmsForEvent(patternKey, ev.id));
@@ -2792,7 +2809,7 @@
       saveState();
       renderTimeline(patternKey);
       refreshAllTimeSelectDisabledStates(true);
-      showToast(`${patternNames[patternKey]} をクリアしました`);
+      showToast(`${getDisplayPatternName(patternKey)} をクリアしました`);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -2816,7 +2833,7 @@
         wirePatternControls(key);
 
         document.getElementById(`labelInput${key}`).oninput = e => {
-          patternNames[key] = e.target.value.trim() || `${key}パターン`;
+          patternNames[key] = e.target.value.trim();
           saveState();
           syncPatternStateUI();
           renderAlarmBanners();
@@ -2832,7 +2849,7 @@
             requestSystemNotificationPermission(false);
           }
           checkScheduleAlarms();
-          showToast(`${patternNames[key]} の終了アラームを${alarmEnabled[key] ? 'ON' : 'OFF'}にしました`);
+          showToast(`${getDisplayPatternName(key)} の終了アラームを${alarmEnabled[key] ? 'ON' : 'OFF'}にしました`);
         };
 
         document.getElementById(`clearPattern${key}Btn`).onclick = () => clearPattern(key);
@@ -2879,7 +2896,7 @@
         })) {
           setActivePattern(targetKey);
           closeAllModals();
-          showToast(`${patternNames[targetKey]}（${start}〜${end}）に複製しました`);
+          showToast(`${getDisplayPatternName(targetKey)}（${start}〜${end}）に複製しました`);
         }
       };
 
@@ -2911,7 +2928,7 @@
         if (addEventRecord(patternKey, { start, end, title: snipText, color: snipColor })) {
           setActivePattern(patternKey);
           closeAllModals();
-          showToast(`${patternNames[patternKey]}（${start}〜${end}）に「${snipText}」を反映しました`);
+          showToast(`${getDisplayPatternName(patternKey)}（${start}〜${end}）に「${snipText}」を反映しました`);
         }
       };
 
