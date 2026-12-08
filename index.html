@@ -922,13 +922,13 @@
       background: #ffffff;
       border: 6px solid #dc2626;
       border-radius: 24px;
-      padding: 32px 34px;
+      padding: 28px 32px;
       box-shadow: 0 28px 75px rgba(15, 23, 42, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 14px;
       animation: centerAlarmPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1), bannerPulseScale 0.9s infinite alternate;
     }
 
@@ -949,15 +949,15 @@
       gap: 8px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      padding: 8px 20px;
+      padding: 7px 18px;
       border-radius: 999px;
       letter-spacing: 0.03em;
     }
 
     .alarm-banner-title {
-      font-size: 2.05rem;
+      font-size: 1.95rem;
       font-weight: 900;
       color: #0f172a;
       line-height: 1.3;
@@ -965,22 +965,56 @@
     }
 
     .alarm-banner-sub {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #b91c1c;
       font-variant-numeric: tabular-nums;
     }
 
+    .alarm-next-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(15, 23, 42, 0.22);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .alarm-next-label {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.03em;
+    }
+
+    .alarm-next-content {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.35;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .alarm-next-empty {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
     .alarm-dismiss-btn {
-      margin-top: 6px;
+      margin-top: 4px;
       width: 100%;
       max-width: 280px;
       background: #dc2626;
       color: #ffffff;
       border: none;
       border-radius: 14px;
-      padding: 14px 26px;
-      font-size: 1.12rem;
+      padding: 13px 26px;
+      font-size: 1.1rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
@@ -1519,6 +1553,38 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    // ===== 次のスケジュール検索 =====
+    function findNextSchedule(patternKey, currentEvent) {
+      const list = patternsData[patternKey] || [];
+      const curEndMin = timeStrToMinutes(currentEvent.end);
+      const curStartMin = timeStrToMinutes(currentEvent.start);
+
+      const candidates = list
+        .filter(ev => {
+          if (ev.id === currentEvent.id) return false;
+          const sMin = timeStrToMinutes(ev.start);
+          if (sMin > curEndMin) return true;
+          if (sMin === curEndMin && sMin >= curStartMin) return true;
+          return false;
+        })
+        .sort((a, b) => {
+          const sa = timeStrToMinutes(a.start);
+          const sb = timeStrToMinutes(b.start);
+          if (sa !== sb) return sa - sb;
+          return timeStrToMinutes(a.end) - timeStrToMinutes(b.end);
+        });
+
+      const nextEv = candidates[0];
+      if (!nextEv) return null;
+      return {
+        id: nextEv.id,
+        start: nextEv.start,
+        end: nextEv.end,
+        title: nextEv.title,
+        color: getColorTheme(nextEv.color).id
+      };
+    }
+
     // ===== システム通知（Web Notifications API / GitHub HTTPS環境向け） =====
     function updateSysNotifyButtonUI() {
       const btn = document.getElementById('sysNotifyBtn');
@@ -1544,8 +1610,11 @@
       if (!('Notification' in window) || Notification.permission !== 'granted') return false;
       try {
         const pName = patternNames[alarm.patternKey] || `${alarm.patternKey}パターン`;
+        const nextLine = alarm.nextEvent
+          ? `\n▶ 次の予定：${alarm.nextEvent.start}〜${alarm.nextEvent.end} ${alarm.nextEvent.title}`
+          : '\n▶ 次の予定：なし';
         const n = new Notification(`⏰ 終了時刻アラーム（${pName}）`, {
-          body: `${alarm.title}\n${alarm.start} 〜 ${alarm.end} が終了しました`,
+          body: `${alarm.title}（${alarm.start} 〜 ${alarm.end}）が終了しました${nextLine}`,
           requireInteraction: true,
           tag: `abc-schedule-${alarm.patternKey}-${alarm.eventId || alarm.title}-${alarm.end}`
         });
@@ -1576,7 +1645,8 @@
             title: '通知テスト：スケジュール終了アラーム',
             start: '09:00',
             end: '09:30',
-            color: 'ao'
+            color: 'ao',
+            nextEvent: { start: '09:30', end: '10:00', title: '次の予定サンプル' }
           });
           showToast('システム通知テストを送信しました');
         }
@@ -1600,7 +1670,8 @@
               title: 'システム通知が有効になりました',
               start: '09:00',
               end: '09:30',
-              color: 'ao'
+              color: 'ao',
+              nextEvent: null
             });
             showToast('システム通知を許可しました');
           } else {
@@ -2066,16 +2137,32 @@
 
       activeAlarms.forEach((alarm, alarmKey) => {
         const theme = getColorTheme(alarm.color);
+        const nextTheme = alarm.nextEvent ? getColorTheme(alarm.nextEvent.color) : null;
         const banner = document.createElement('div');
         banner.className = 'alarm-banner';
         banner.style.borderColor = theme.border;
         banner.style.backgroundColor = theme.bg;
         banner.style.boxShadow = `0 28px 75px rgba(15, 23, 42, 0.35), 0 0 0 8px ${theme.bg}`;
 
+        const nextBlockHtml = alarm.nextEvent
+          ? `
+            <div class="alarm-next-box" style="border-color:${nextTheme.border};">
+              <div class="alarm-next-label" style="color:${nextTheme.text};">▶ 次のスケジュール</div>
+              <div class="alarm-next-content" style="color:${nextTheme.text};">${escapeHTML(alarm.nextEvent.start)} 〜 ${escapeHTML(alarm.nextEvent.end)} ${escapeHTML(alarm.nextEvent.title)}</div>
+            </div>
+          `
+          : `
+            <div class="alarm-next-box">
+              <div class="alarm-next-label">▶ 次のスケジュール</div>
+              <div class="alarm-next-empty">このパターンの後続予定はありません</div>
+            </div>
+          `;
+
         banner.innerHTML = `
           <span class="alarm-banner-badge" style="background:${theme.border}; color:#ffffff;">⏰ 終了時刻アラーム（${escapeHTML(patternNames[alarm.patternKey])}）</span>
           <div class="alarm-banner-title" style="color:${theme.text};">${escapeHTML(alarm.title)}</div>
           <div class="alarm-banner-sub" style="color:${theme.text};">${escapeHTML(alarm.start)} 〜 ${escapeHTML(alarm.end)} が終了しました</div>
+          ${nextBlockHtml}
           <button type="button" class="alarm-dismiss-btn" style="background:${theme.border}; color:#ffffff;">確認（閉じる）</button>
         `;
 
@@ -2136,13 +2223,15 @@
           const endM = timeStrToMinutes(ev.end);
           const alarmKey = buildAlarmKey(patternKey, ev);
           if (nowMin >= endM && nowMin <= endM + 1 && !dismissedAlarmKeys.has(alarmKey) && !activeAlarms.has(alarmKey)) {
+            const nextEvent = findNextSchedule(patternKey, ev);
             const alarmObj = {
               patternKey,
               eventId: ev.id,
               title: ev.title,
               start: ev.start,
               end: ev.end,
-              color: getColorTheme(ev.color).id
+              color: getColorTheme(ev.color).id,
+              nextEvent
             };
             activeAlarms.set(alarmKey, alarmObj);
             stateChanged = true;
