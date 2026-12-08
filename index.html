@@ -509,15 +509,15 @@
       align-items: center;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 6px;
-      gap: 4px;
-      flex-wrap: wrap;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .pattern-title-wrap {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      flex: 1;
       min-width: 0;
     }
 
@@ -550,9 +550,11 @@
       font-size: 0.84rem;
       font-weight: 800;
       color: #0f172a;
-      padding: 2px 4px;
+      padding: 2px 5px;
       border-radius: 5px;
-      width: 92px;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
     }
     .pattern-name-input:hover,
     .pattern-name-input:focus {
@@ -569,13 +571,14 @@
       border-radius: 999px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pattern-header-actions {
       display: flex;
       gap: 4px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     /* 直接入力バー */
@@ -696,16 +699,16 @@
       display: flex;
     }
 
-    /* 現在時刻の赤いインジケーターライン（アラームOFF時は非表示） */
+    /* 現在時刻の青いインジケーターライン（アラームOFF時は非表示） */
     .now-line {
       position: absolute;
       left: 48px;
       right: 0;
       height: 2px;
-      background: #ef4444;
+      background: #2563eb;
       z-index: 15;
       pointer-events: none;
-      box-shadow: 0 0 4px rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 4px rgba(37, 99, 235, 0.5);
     }
 
     .now-line::before {
@@ -716,7 +719,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #ef4444;
+      background: #2563eb;
     }
 
     /* 目盛り線上に時間を表示するための行・ラベル設計 */
@@ -1262,9 +1265,9 @@
           <div class="pattern-title-wrap">
             <span class="pattern-badge a">A</span>
             <input type="text" id="labelInputA" class="pattern-name-input" value="Aパターン" aria-label="Aパターン名称">
-            <span class="pattern-meta" id="metaA">0件 / 0h</span>
           </div>
           <div class="pattern-header-actions">
+            <span class="pattern-meta" id="metaA">0件 / 0h</span>
             <button type="button" class="btn-alarm-toggle on" id="alarmToggleA" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
             <button type="button" class="btn-danger-sm" id="clearPatternABtn" onclick="event.stopPropagation()">クリア</button>
           </div>
@@ -1288,9 +1291,9 @@
           <div class="pattern-title-wrap">
             <span class="pattern-badge b">B</span>
             <input type="text" id="labelInputB" class="pattern-name-input" value="Bパターン" aria-label="Bパターン名称">
-            <span class="pattern-meta" id="metaB">0件 / 0h</span>
           </div>
           <div class="pattern-header-actions">
+            <span class="pattern-meta" id="metaB">0件 / 0h</span>
             <button type="button" class="btn-alarm-toggle on" id="alarmToggleB" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
             <button type="button" class="btn-danger-sm" id="clearPatternBBtn" onclick="event.stopPropagation()">クリア</button>
           </div>
@@ -1314,9 +1317,9 @@
           <div class="pattern-title-wrap">
             <span class="pattern-badge c">C</span>
             <input type="text" id="labelInputC" class="pattern-name-input" value="Cパターン" aria-label="Cパターン名称">
-            <span class="pattern-meta" id="metaC">0件 / 0h</span>
           </div>
           <div class="pattern-header-actions">
+            <span class="pattern-meta" id="metaC">0件 / 0h</span>
             <button type="button" class="btn-alarm-toggle on" id="alarmToggleC" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
             <button type="button" class="btn-danger-sm" id="clearPatternCBtn" onclick="event.stopPropagation()">クリア</button>
           </div>
