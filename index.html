@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A／B／Cパターン スケジュール表（3分割・24時間表記・終了アラーム付き）</title>
+  <title>スケジュール表</title>
   <style>
     * {
       box-sizing: border-box;
@@ -628,14 +628,6 @@
       background-color: #ffffff;
       color: #0f172a;
       font-weight: 500;
-    }
-
-    .inline-select option:disabled,
-    .form-select option:disabled,
-    .inline-select optgroup option:disabled,
-    .form-select optgroup option:disabled {
-      background-color: #e2e8f0;
-      color: #94a3b8;
     }
 
     .inline-add-btn {
@@ -1477,8 +1469,8 @@
     const STORAGE_ALARM_ENABLED = 'ab_pattern_alarm_enabled_v1';
     const STORAGE_SNIPPETS = 'ab_pattern_schedule_snippets_v1';
 
-    const DAY_START_MIN = 0;          // 00:00
-    const DAY_END_MIN = 24 * 60;      // 24:00 (1440分)
+    const DAY_START_MIN = 9 * 60;     // 09:00
+    const DAY_END_MIN = 18 * 60;      // 18:00
     const SLOT_HEIGHT_PX = 36;        // 30分あたりの高さ
     const STEP_MINUTES = 10;          // 10分単位
 
@@ -1553,10 +1545,14 @@
     }
 
     function timeStrToMinutes(str) {
-      const [h, m] = (str || '00:00').split(':').map(Number);
-      const safeH = isNaN(h) ? 0 : Math.max(0, Math.min(24, h));
+      const [h, m] = (str || '09:00').split(':').map(Number);
+      const safeH = isNaN(h) ? 9 : Math.max(0, Math.min(24, h));
       const safeM = isNaN(m) ? 0 : Math.max(0, Math.min(59, m));
-      return Math.min(DAY_END_MIN, safeH * 60 + safeM);
+      return safeH * 60 + safeM;
+    }
+
+    function clampToDayMinutes(mins) {
+      return Math.max(DAY_START_MIN, Math.min(DAY_END_MIN, mins));
     }
 
     function getNowMinutes() {
@@ -1629,7 +1625,7 @@
         const nextLine = alarm.nextEvent
           ? `\n▶ 次の予定：${alarm.nextEvent.start}〜${alarm.nextEvent.end} ${alarm.nextEvent.title}`
           : '\n▶ 次の予定：なし';
-        const n = new Notification(`⏰ 終了時刻アラーム（${pName}）`, {
+        const n = new Notification(`⏰ 終了時刻アラーム`, {
           body: `${alarm.title}（${alarm.start} 〜 ${alarm.end}）が終了しました${nextLine}`,
           requireInteraction: true,
           tag: `abc-schedule-${alarm.patternKey}-${alarm.eventId || alarm.title}-${alarm.end}`
@@ -1721,7 +1717,7 @@
       const groups = new Map();
       minuteList.forEach(m => {
         const hour = Math.floor(m / 60);
-        const label = (m === DAY_END_MIN) ? '24時（00:00）' : `${String(hour).padStart(2, '0')}時台`;
+        const label = `${String(hour).padStart(2, '0')}時台`;
         if (!groups.has(label)) {
           groups.set(label, []);
         }
@@ -1752,104 +1748,8 @@
         });
     }
 
-    function isStartTimeBooked(candidateStartM, ranges) {
-      const minEndM = candidateStartM + STEP_MINUTES;
-      return ranges.some(r => candidateStartM < r.end && minEndM > r.start);
-    }
-
-    function isEndTimeBlocked(startM, candidateEndM, ranges) {
-      if (candidateEndM <= startM) return true;
-      return ranges.some(r => startM < r.end && candidateEndM > r.start);
-    }
-
     function hasRangeOverlap(startM, endM, ranges) {
       return ranges.some(r => startM < r.end && endM > r.start);
-    }
-
-    function findFirstAvailableSlot(ranges, desiredDurationMin = STEP_MINUTES) {
-      const duration = Math.max(STEP_MINUTES, desiredDurationMin);
-      const slots = getTenMinuteSlots();
-      const nowM = getNowMinutes();
-
-      for (let i = 0; i < slots.length; i++) {
-        const s = slots[i];
-        if (s < nowM) continue;
-        const e = Math.min(DAY_END_MIN, s + duration);
-        if (e > s && !hasRangeOverlap(s, e, ranges)) {
-          return { start: s, end: e };
-        }
-      }
-      for (let i = 0; i < slots.length; i++) {
-        const s = slots[i];
-        const e = Math.min(DAY_END_MIN, s + duration);
-        if (e > s && !hasRangeOverlap(s, e, ranges)) {
-          return { start: s, end: e };
-        }
-      }
-      for (let i = 0; i < slots.length; i++) {
-        const s = slots[i];
-        const e = s + STEP_MINUTES;
-        if (!hasRangeOverlap(s, e, ranges)) {
-          return { start: s, end: e };
-        }
-      }
-      return null;
-    }
-
-    function applyDisabledToPair(patternKey, startSelectId, endSelectId, excludeEventId = null, autoPickIfCurrentBooked = false) {
-      const startSel = document.getElementById(startSelectId);
-      const endSel = document.getElementById(endSelectId);
-      if (!startSel || !endSel) return;
-
-      const ranges = getBookedRanges(patternKey, excludeEventId);
-      let sMin = timeStrToMinutes(startSel.value);
-
-      if (autoPickIfCurrentBooked && isStartTimeBooked(sMin, ranges)) {
-        const free = findFirstAvailableSlot(ranges);
-        if (free) {
-          sMin = free.start;
-          startSel.value = minutesToTimeStr(free.start);
-          endSel.value = minutesToTimeStr(free.end);
-        }
-      }
-
-      Array.from(startSel.options).forEach(opt => {
-        const optMin = timeStrToMinutes(opt.value);
-        const booked = isStartTimeBooked(optMin, ranges);
-        opt.disabled = booked && opt.value !== startSel.value;
-      });
-
-      const currentStart = timeStrToMinutes(startSel.value);
-      Array.from(endSel.options).forEach(opt => {
-        const optMin = timeStrToMinutes(opt.value);
-        const blocked = isEndTimeBlocked(currentStart, optMin, ranges);
-        opt.disabled = blocked && opt.value !== endSel.value;
-      });
-
-      const curEnd = timeStrToMinutes(endSel.value);
-      if (isEndTimeBlocked(currentStart, curEnd, ranges)) {
-        const nextAllowed = Array.from(endSel.options).find(o => !o.disabled);
-        if (nextAllowed) {
-          endSel.value = nextAllowed.value;
-        }
-      }
-    }
-
-    function refreshAllTimeSelectDisabledStates(autoPickQuick = false) {
-      PATTERN_KEYS.forEach(key => {
-        applyDisabledToPair(key, `start${key}`, `end${key}`, null, autoPickQuick);
-      });
-
-      const modalPattern = document.getElementById('applySnippetPattern').value || activePattern;
-      applyDisabledToPair(modalPattern, 'applySnippetStart', 'applySnippetEnd', null, false);
-
-      if (pendingDragClone) {
-        applyDisabledToPair(pendingDragClone.targetPatternKey, 'dragCloneStart', 'dragCloneEnd', null, false);
-      }
-
-      if (editingEventId && editingPatternKey) {
-        applyDisabledToPair(editingPatternKey, 'editStart', 'editEnd', editingEventId, false);
-      }
     }
 
     function getExistingGroups() {
@@ -2022,7 +1922,7 @@
       const refEl = firstRow || timelineScrollEl.querySelector('.timeline-inner') || timelineScrollEl;
       const rect = refEl.getBoundingClientRect();
       const relY = Math.max(0, clientY - rect.top);
-      const rawMin = (relY / SLOT_HEIGHT_PX) * 30;
+      const rawMin = DAY_START_MIN + (relY / SLOT_HEIGHT_PX) * 30;
       const snapped = Math.round(rawMin / STEP_MINUTES) * STEP_MINUTES;
       return Math.max(DAY_START_MIN, Math.min(DAY_END_MIN - STEP_MINUTES, snapped));
     }
@@ -2045,7 +1945,7 @@
       const sMin = computeDropStartMinutes(timelineScrollEl, clientY);
       const durationMin = Math.max(STEP_MINUTES, draggedEventInfo.durationMin);
       const eMin = Math.min(DAY_END_MIN, sMin + durationMin);
-      const topPx = Math.round((sMin / 30) * SLOT_HEIGHT_PX);
+      const topPx = Math.round(((sMin - DAY_START_MIN) / 30) * SLOT_HEIGHT_PX);
       const heightPx = Math.max(18, Math.round(((eMin - sMin) / 30) * SLOT_HEIGHT_PX));
 
       guide.style.top = `${topPx}px`;
@@ -2058,23 +1958,9 @@
       const sourceStartM = timeStrToMinutes(ev.start);
       const sourceEndM = Math.max(sourceStartM + STEP_MINUTES, timeStrToMinutes(ev.end));
       const durationMin = sourceEndM - sourceStartM;
-      const ranges = getBookedRanges(targetPatternKey, null);
 
-      let sMin = droppedStartMin;
-      let eMin = Math.min(DAY_END_MIN, sMin + durationMin);
-      let adjustedNote = '';
-
-      if (hasRangeOverlap(sMin, eMin, ranges)) {
-        const free = findFirstAvailableSlot(ranges, durationMin);
-        if (free) {
-          sMin = free.start;
-          eMin = free.end;
-          adjustedNote = '<br><span style="color:#b45309;font-weight:700;">※指定枠が埋まっていたため、空き枠へ自動調整しました。</span>';
-        } else {
-          showToast(`${getDisplayPatternName(targetPatternKey)} に空き枠がありません`);
-          return;
-        }
-      }
+      const sMin = Math.max(DAY_START_MIN, Math.min(DAY_END_MIN - STEP_MINUTES, droppedStartMin));
+      const eMin = Math.max(sMin + STEP_MINUTES, Math.min(DAY_END_MIN, sMin + durationMin));
 
       pendingDragClone = {
         sourcePatternKey,
@@ -2091,12 +1977,10 @@
       document.getElementById('dragCloneSummary').innerHTML = `
         <strong>操作：</strong>${relationText}<br>
         <strong>予定：</strong>${escapeHTML(ev.title)}（元：${escapeHTML(ev.start)}〜${escapeHTML(ev.end)}）
-        ${adjustedNote}
       `;
 
       document.getElementById('dragCloneStart').value = minutesToTimeStr(sMin);
       document.getElementById('dragCloneEnd').value = minutesToTimeStr(eMin);
-      applyDisabledToPair(targetPatternKey, 'dragCloneStart', 'dragCloneEnd', null, false);
 
       document.getElementById('confirmDragCloneModal').classList.add('show');
     }
@@ -2341,7 +2225,6 @@
           syncPatternStateUI();
           renderSnippets();
           PATTERN_KEYS.forEach(renderTimeline);
-          refreshAllTimeSelectDisabledStates(true);
           checkScheduleAlarms();
 
           if (loadedPatterns && addedSnippets > 0) {
@@ -2372,10 +2255,7 @@
         return false;
       }
       const ranges = getBookedRanges(patternKey, null);
-      if (hasRangeOverlap(startM, endM, ranges)) {
-        showToast('指定の時間帯はすでに登録済みです');
-        return false;
-      }
+      const overlapped = hasRangeOverlap(startM, endM, ranges);
       const theme = getColorTheme(color);
       if (!patternsData[patternKey]) patternsData[patternKey] = [];
       patternsData[patternKey].push({
@@ -2388,8 +2268,10 @@
       });
       saveState();
       renderTimeline(patternKey);
-      refreshAllTimeSelectDisabledStates(true);
       checkScheduleAlarms();
+      if (overlapped) {
+        showToast('※他の予定と時間帯が重なっています');
+      }
       return true;
     }
 
@@ -2418,27 +2300,19 @@
       const startSel = document.getElementById('applySnippetStart');
       const endSel = document.getElementById('applySnippetEnd');
       const safeKey = PATTERN_KEYS.includes(patternKey) ? patternKey : 'A';
-      const ranges = getBookedRanges(safeKey, null);
 
-      let sMin = timeStrToMinutes(document.getElementById(`start${safeKey}`).value);
-      let eMin = timeStrToMinutes(document.getElementById(`end${safeKey}`).value);
+      let sMin = clampToDayMinutes(timeStrToMinutes(document.getElementById(`start${safeKey}`).value));
+      let eMin = clampToDayMinutes(timeStrToMinutes(document.getElementById(`end${safeKey}`).value));
 
-      if (isStartTimeBooked(sMin, ranges)) {
-        const free = findFirstAvailableSlot(ranges);
-        if (free) {
-          sMin = free.start;
-          eMin = Math.min(DAY_END_MIN, free.start + 30);
-        }
-      } else if (eMin <= sMin) {
+      if (sMin >= DAY_END_MIN) {
+        sMin = DAY_END_MIN - STEP_MINUTES;
+      }
+      if (eMin <= sMin) {
         eMin = Math.min(DAY_END_MIN, sMin + 30);
       }
 
-      sMin = Math.max(DAY_START_MIN, Math.min(sMin, DAY_END_MIN - STEP_MINUTES));
-      eMin = Math.max(sMin + STEP_MINUTES, Math.min(eMin, DAY_END_MIN));
-
       startSel.value = minutesToTimeStr(sMin);
       endSel.value = minutesToTimeStr(eMin);
-      applyDisabledToPair(safeKey, 'applySnippetStart', 'applySnippetEnd', null, false);
     }
 
     function closeAllModals() {
@@ -2705,7 +2579,6 @@
             patternsData[patternKey] = (patternsData[patternKey] || []).filter(item => item.id !== ev.id);
             saveState();
             renderTimeline(patternKey);
-            refreshAllTimeSelectDisabledStates(true);
           };
 
           area.appendChild(block);
@@ -2716,17 +2589,17 @@
         inner.appendChild(row);
       });
 
-      // 最終終端線（24:00）
+      // 最終終端線（18:00）
       const endRow = document.createElement('div');
       endRow.className = 'slot-row end-cap-row';
       const endLabel = document.createElement('div');
       endLabel.className = 'slot-label';
-      endLabel.textContent = '24:00';
+      endLabel.textContent = minutesToTimeStr(DAY_END_MIN);
       endRow.appendChild(endLabel);
       inner.appendChild(endRow);
 
       if (isAlarmOn && nowMin >= DAY_START_MIN && nowMin <= DAY_END_MIN) {
-        const nowTopPx = Math.round((nowMin / 30) * SLOT_HEIGHT_PX);
+        const nowTopPx = Math.round(((nowMin - DAY_START_MIN) / 30) * SLOT_HEIGHT_PX);
         const nowLine = document.createElement('div');
         nowLine.className = 'now-line';
         nowLine.style.top = `${nowTopPx}px`;
@@ -2754,7 +2627,6 @@
       renderColorPalette('editEventColorPalette', editingEventColor, cId => {
         editingEventColor = cId;
       });
-      applyDisabledToPair(patternKey, 'editStart', 'editEnd', editingEventId, false);
       document.getElementById('editEventModal').classList.add('show');
     }
 
@@ -2771,7 +2643,6 @@
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
-        applyDisabledToPair(patternKey, startId, endId, null, false);
       };
 
       const submit = () => {
@@ -2808,7 +2679,6 @@
       patternsData[patternKey] = [];
       saveState();
       renderTimeline(patternKey);
-      refreshAllTimeSelectDisabledStates(true);
       showToast(`${getDisplayPatternName(patternKey)} をクリアしました`);
     }
 
@@ -2824,12 +2694,9 @@
         renderTimeline(key);
         wireTimelineDragAndDrop(key);
       });
-      refreshAllTimeSelectDisabledStates(true);
 
-      const initialScrollMin = Math.max(0, Math.min(8 * 60 + 30, getNowMinutes() - 60));
-      const initialScrollTop = Math.round((initialScrollMin / 30) * SLOT_HEIGHT_PX);
       PATTERN_KEYS.forEach(key => {
-        document.getElementById(`timeline${key}`).scrollTop = initialScrollTop;
+        document.getElementById(`timeline${key}`).scrollTop = 0;
         wirePatternControls(key);
 
         document.getElementById(`labelInput${key}`).oninput = e => {
@@ -2878,7 +2745,6 @@
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
-        applyDisabledToPair(pendingDragClone.targetPatternKey, 'dragCloneStart', 'dragCloneEnd', null, false);
       };
       document.getElementById('execDragCloneBtn').onclick = () => {
         if (!pendingDragClone) return;
@@ -2906,13 +2772,11 @@
         syncSnippetTimeToPattern(e.target.value);
       };
       document.getElementById('applySnippetStart').onchange = () => {
-        const patternKey = document.getElementById('applySnippetPattern').value;
         const sMin = timeStrToMinutes(document.getElementById('applySnippetStart').value);
         const endEl = document.getElementById('applySnippetEnd');
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
-        applyDisabledToPair(patternKey, 'applySnippetStart', 'applySnippetEnd', null, false);
       };
       document.getElementById('confirmApplySnippetBtn').onclick = () => {
         if (!pendingSnippet) return;
@@ -2941,7 +2805,6 @@
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
-        applyDisabledToPair(editingPatternKey, 'editStart', 'editEnd', editingEventId, false);
       };
       document.getElementById('updateEventBtn').onclick = () => {
         if (!editingPatternKey || !editingEventId) return;
@@ -2970,7 +2833,6 @@
         saveState();
         closeAllModals();
         renderTimeline(updatedKey);
-        refreshAllTimeSelectDisabledStates(true);
         checkScheduleAlarms();
         showToast('更新しました');
       };
