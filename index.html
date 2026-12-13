@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>スケジュール表</title>
+  <title>スケジュール日報（3分割タイムバー / A・B個別アラーム）</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,14 +22,14 @@
 
     /* 左サイドパネル（定型句パレット） */
     .side-panel {
-      width: 280px;
+      width: 320px;
       max-width: 100vw;
       background-color: #ffffff;
       border-right: 1px solid #e2e8f0;
-      padding: 12px 10px 10px;
+      padding: 14px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       height: 100vh;
       position: sticky;
       top: 0;
@@ -42,12 +42,12 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px solid #eef2f7;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       gap: 6px;
     }
 
     .panel-title {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #0f172a;
     }
@@ -57,8 +57,8 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.72rem;
+      padding: 6px 10px;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -68,7 +68,7 @@
     .panel-body {
       display: flex;
       flex: 1;
-      gap: 7px;
+      gap: 8px;
       min-height: 0;
       overflow: hidden;
     }
@@ -79,14 +79,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
       flex-wrap: wrap;
     }
 
     .io-group {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -94,44 +94,47 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 5px 6px;
+      gap: 4px;
+      padding: 5px 8px;
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       color: #475569;
-      font-size: 0.67rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 600;
       line-height: 1;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
+
     .io-btn:hover {
       background: #e2e8f0;
       color: #0f172a;
     }
+
     .io-btn.granted {
       background: #dcfce7;
       border-color: #86efac;
       color: #166534;
     }
+
     .io-btn svg {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       flex-shrink: 0;
     }
 
     .live-clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      padding: 4px 7px;
+      padding: 4px 8px;
       border-radius: 6px;
       letter-spacing: 0.02em;
     }
@@ -150,7 +153,7 @@
     }
 
     .index-bar {
-      width: 34px;
+      width: 36px;
       background: #ffffff;
       border: 2px solid #0f172a;
       border-radius: 10px;
@@ -165,15 +168,15 @@
     }
 
     .index-item {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #475569;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      width: 26px;
-      min-height: 32px;
+      width: 28px;
+      min-height: 34px;
       flex: 1;
-      max-height: 54px;
+      max-height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -192,9 +195,9 @@
       writing-mode: horizontal-tb;
       width: 100%;
       flex: 0 0 auto;
-      height: 26px;
-      min-height: 26px;
-      max-height: 26px;
+      height: 28px;
+      min-height: 28px;
+      max-height: 28px;
       background: #cbd5e1;
       color: #0f172a;
       border: none;
@@ -212,7 +215,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       padding-right: 2px;
     }
 
@@ -220,18 +223,18 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 7px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .group-title {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #334155;
       border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 3px;
+      padding-bottom: 4px;
     }
 
     .snippet-card {
@@ -239,7 +242,7 @@
       border: 1.5px solid #cbd5e1;
       border-left-width: 5px;
       border-radius: 6px;
-      padding: 6px 7px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -255,23 +258,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
     .snippet-card-label {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .color-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
@@ -279,16 +282,16 @@
 
     .snippet-card-actions {
       display: flex;
-      gap: 3px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .snippet-mini-btn {
       border: none;
       border-radius: 4px;
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 2px 5px;
+      padding: 2px 6px;
       cursor: pointer;
     }
 
@@ -312,15 +315,15 @@
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
-      padding: 4px 6px;
-      font-size: 0.75rem;
+      padding: 5px 7px;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #0f172a;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
     .snippet-apply-btn:hover {
       filter: brightness(0.97);
@@ -329,49 +332,109 @@
     /* メインエリア */
     .main-area {
       flex: 1;
-      padding: 10px 12px 12px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
       min-width: 0;
       height: 100vh;
       overflow: hidden;
       position: relative;
     }
 
-    .btn-outline-sm {
+    .top-bar {
       background: #ffffff;
-      color: #334155;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      padding: 5px 9px;
       border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      padding: 3px 7px;
-      font-size: 0.7rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .author-input {
+      padding: 5px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      width: 125px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-report-toggle {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .btn-outline-sm:hover { background: #f1f5f9; }
+    .btn-report-toggle:hover { background: #dbeafe; }
+    .btn-report-toggle.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
 
-    .btn-danger-sm {
-      background: #ffffff;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-      border-radius: 5px;
-      padding: 3px 7px;
-      font-size: 0.7rem;
+    .btn-dashboard {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-danger-sm:hover { background: #fef2f2; }
+    .btn-dashboard:hover { background: #115e59; }
 
-    /* アラームON/OFFトグルボタン */
+    /* A・Bパターン個別アラームON/OFFトグルボタン */
+    .alarm-toggle-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .btn-alarm-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      border-radius: 5px;
-      padding: 3px 7px;
-      font-size: 0.7rem;
+      gap: 4px;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -380,12 +443,20 @@
       color: #475569;
       transition: all 0.15s ease;
     }
-    .btn-alarm-toggle.on {
+    .btn-alarm-toggle.on.pattern-a {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .btn-alarm-toggle.on.pattern-a:hover {
+      background: #a7f3d0;
+    }
+    .btn-alarm-toggle.on.pattern-b {
       background: #fef3c7;
       border-color: #f59e0b;
       color: #92400e;
     }
-    .btn-alarm-toggle.on:hover {
+    .btn-alarm-toggle.on.pattern-b:hover {
       background: #fde68a;
     }
     .btn-alarm-toggle:not(.on):hover {
@@ -393,108 +464,21 @@
       color: #1e293b;
     }
 
-    /* A・B・C 3分割横並びコンテナ */
-    .patterns-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+    .calendar-card {
       flex: 1;
-      height: 100%;
+      min-width: 0;
       min-height: 0;
-      position: relative;
-    }
-
-    @media (max-width: 1260px) {
-      body {
-        flex-direction: column;
-        height: auto;
-        min-height: 100vh;
-        overflow-x: hidden;
-        overflow-y: auto;
-      }
-      .side-panel {
-        width: 100%;
-        height: 280px;
-        position: static;
-      }
-      .main-area {
-        height: auto;
-        overflow: visible;
-      }
-      .patterns-grid {
-        grid-template-columns: 1fr;
-        height: auto;
-        flex: none;
-      }
-      .timeline-scroll {
-        max-height: 520px;
-        flex: none;
-      }
-    }
-
-    .pattern-card {
       background: #ffffff;
-      border: 2px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 9px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-width: 0;
-      min-height: 0;
-      height: 100%;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .pattern-card.focused-a {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
-    }
-
-    .pattern-card.focused-b {
-      border-color: #0f766e;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
-    }
-
-    .pattern-card.focused-c {
-      border-color: #7c3aed;
-      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.12);
-    }
-
-    /* ドラッグ＆ドロップ複製ターゲット強調 */
-    .pattern-card.drag-over-target {
-      border-style: dashed;
-      border-color: #2563eb;
-      background-color: #eff6ff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-    }
-
-    /* アラームOFF時のグレーアウト状態 */
-    .pattern-card.alarm-off-state {
-      background-color: #e2e8f0;
-      border-color: #cbd5e1;
-      box-shadow: none;
-    }
-
-    .pattern-card.alarm-off-state .pattern-header-row {
-      border-bottom-color: #cbd5e1;
-    }
-
-    .pattern-card.alarm-off-state .pattern-badge,
-    .pattern-card.alarm-off-state .pattern-name-input,
-    .pattern-card.alarm-off-state .pattern-meta,
-    .pattern-card.alarm-off-state .inline-add-bar,
-    .pattern-card.alarm-off-state .timeline-scroll {
-      filter: grayscale(100%);
-      opacity: 0.62;
-    }
-
-    .pattern-card.alarm-off-state .timeline-scroll,
-    .pattern-card.alarm-off-state .slot-area {
-      background-color: #f1f5f9;
-    }
-
-    .pattern-card.alarm-ringing-card {
+    .calendar-card.alarm-ringing-card {
       animation: cardAlarmPulse 1.1s infinite alternate;
     }
 
@@ -503,117 +487,80 @@
       to   { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.45); border-color: #dc2626; }
     }
 
-    .pattern-header-row {
+    @media (max-width: 1024px) {
+      body { flex-direction: column; height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+      .side-panel { width: 100%; height: 280px; position: static; }
+      .main-area { height: auto; overflow: visible; }
+      .columns-scroll-wrap { max-height: 620px; flex: none; }
+    }
+
+    .calendar-header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-      gap: 6px;
+      padding-bottom: 7px;
+      gap: 8px;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .pattern-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pattern-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .pattern-badge.a {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-    .pattern-badge.b {
-      background: #ccfbf1;
-      color: #0f766e;
-    }
-    .pattern-badge.c {
-      background: #ede9fe;
-      color: #5b21b6;
-    }
-
-    .pattern-name-input {
-      border: 1px solid transparent;
-      background: transparent;
-      font-size: 0.84rem;
+    .calendar-heading {
+      font-size: 0.92rem;
       font-weight: 800;
       color: #0f172a;
-      padding: 2px 5px;
-      border-radius: 5px;
-      flex: 1;
-      width: 100%;
-      min-width: 0;
-    }
-    .pattern-name-input::placeholder {
-      color: #94a3b8;
-      font-weight: 600;
-    }
-    .pattern-name-input:hover,
-    .pattern-name-input:focus {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      outline: none;
     }
 
-    .pattern-meta {
-      font-size: 0.67rem;
+    .calendar-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-hint {
+      font-size: 0.72rem;
       color: #475569;
       background: #f1f5f9;
-      padding: 2px 6px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .pattern-header-actions {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      flex-shrink: 0;
     }
 
     /* 直接入力バー */
     .inline-add-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      grid-template-columns: 112px 98px 98px 1fr auto;
+      gap: 6px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      padding: 6px;
+      border-radius: 8px;
+      padding: 7px;
       align-items: center;
       flex-shrink: 0;
     }
 
-    .inline-add-row2 {
-      grid-column: 1 / -1;
-      display: flex;
-      gap: 5px;
+    @media (max-width: 820px) {
+      .inline-add-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .inline-add-title {
+        grid-column: 1 / -1;
+      }
+      .inline-add-btn {
+        grid-column: 1 / -1;
+      }
     }
 
     .inline-select, .inline-input {
       width: 100%;
-      padding: 5px 6px;
+      padding: 6px 8px;
       border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      font-size: 0.76rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
       background: #ffffff;
       color: #0f172a;
       font-variant-numeric: tabular-nums;
-      min-width: 0;
     }
 
     .inline-select optgroup,
@@ -630,81 +577,132 @@
       font-weight: 500;
     }
 
+    .inline-select option:disabled,
+    .form-select option:disabled,
+    .inline-select optgroup option:disabled,
+    .form-select optgroup option:disabled {
+      background-color: #e2e8f0;
+      color: #94a3b8;
+    }
+
     .inline-add-btn {
       background: #2563eb;
       color: #ffffff;
       border: none;
-      border-radius: 5px;
-      padding: 5px 9px;
-      font-size: 0.75rem;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
     }
     .inline-add-btn:hover { background: #1d4ed8; }
 
-    .inline-add-btn.btn-b {
-      background: #0f766e;
-    }
-    .inline-add-btn.btn-b:hover {
-      background: #115e59;
-    }
-
-    .inline-add-btn.btn-c {
-      background: #7c3aed;
-    }
-    .inline-add-btn.btn-c:hover {
-      background: #6d28d9;
-    }
-
-    .timeline-scroll {
+    /* 3分割タイムラインコンテナ */
+    .columns-scroll-wrap {
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 7px;
-      background: #ffffff;
+      overflow: auto;
       position: relative;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .three-cols-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 10px;
+      min-width: 740px;
+    }
+
+    .timebar-col {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+    }
+
+    .timebar-col-head {
+      padding: 6px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .timebar-col-head.col-day {
+      background: #eff6ff;
+      border-bottom-color: #bfdbfe;
+    }
+
+    .timebar-col-head.col-a {
+      background: #ecfdf5;
+      border-bottom-color: #a7f3d0;
+    }
+
+    .timebar-col-head.col-b {
+      background: #fef3c7;
+      border-bottom-color: #fde68a;
+    }
+
+    .col-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .col-badge.no-alarm {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .col-badge.alarm-on {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .col-badge.alarm-off {
+      background: #cbd5e1;
+      color: #475569;
+    }
+
+    .timebar-col.pattern-alarm-off .col-body {
+      background-color: #f1f5f9;
+      filter: grayscale(100%);
+      opacity: 0.68;
+    }
+
+    .col-body {
+      position: relative;
+      padding: 8px 0;
+      background: #ffffff;
+      border-radius: 0 0 10px 10px;
     }
 
     .timeline-inner {
       position: relative;
     }
 
-    /* ドロップ先の時刻ガイドライン */
-    .drop-time-guide {
-      position: absolute;
-      left: 52px;
-      right: 4px;
-      z-index: 20;
-      pointer-events: none;
-      border: 2px dashed #2563eb;
-      background: rgba(37, 99, 235, 0.14);
-      border-radius: 5px;
-      display: none;
-      align-items: center;
-      padding: 0 6px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #1e40af;
-    }
-    .drop-time-guide.visible {
-      display: flex;
-    }
-
-    /* 現在時刻の青いインジケーターライン（アラームOFF時は非表示） */
+    /* 現在時刻の赤いインジケーターライン（アラームONのA・Bパターンのみ表示） */
     .now-line {
       position: absolute;
-      left: 48px;
+      left: 56px;
       right: 0;
       height: 2px;
-      background: #2563eb;
+      background: #ef4444;
       z-index: 15;
       pointer-events: none;
-      box-shadow: 0 0 4px rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 4px rgba(239, 68, 68, 0.5);
     }
 
     .now-line::before {
@@ -715,15 +713,15 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #2563eb;
+      background: #ef4444;
     }
 
-    /* 目盛り線上に時間を表示するための行・ラベル設計 */
+    /* 目盛り線上に時間を表示する行・ラベル設計 */
     .slot-row {
       position: relative;
       height: 36px;
-      padding-left: 52px;
-      border-top: 1px solid #e2e8f0;
+      padding-left: 60px;
+      border-top: 1px solid #f1f5f9;
     }
 
     .slot-row.hour-start {
@@ -737,21 +735,21 @@
 
     .slot-label {
       position: absolute;
-      left: 0;
+      left: 2px;
       top: 0;
       transform: translateY(-50%);
-      width: 48px;
-      font-size: 0.67rem;
+      width: 54px;
+      font-size: 0.68rem;
       font-weight: 700;
       color: #64748b;
       padding-right: 6px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      user-select: none;
-      font-variant-numeric: tabular-nums;
       background-color: #f8fafc;
       border-radius: 3px;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
       z-index: 6;
     }
 
@@ -766,7 +764,7 @@
       height: 100%;
       padding: 0 4px;
       border-left: 2px solid #cbd5e1;
-      background-color: #ffffff;
+      background-color: transparent;
     }
 
     .event-block {
@@ -774,7 +772,7 @@
       left: 4px;
       right: 4px;
       z-index: 5;
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 2px 6px;
       font-size: 0.72rem;
       display: flex;
@@ -785,23 +783,15 @@
       border-left-width: 5px;
       background: #eff6ff;
       color: #0f172a;
-      cursor: grab;
+      cursor: pointer;
       overflow: hidden;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .event-block:active {
-      cursor: grabbing;
-    }
-    .event-block.dragging-source {
-      opacity: 0.45;
-    }
 
-    /* 終了済みの予定 */
     .event-block.is-finished {
       opacity: 0.62;
     }
 
-    /* 終了アラーム作動中の視覚強調 */
     .event-block.is-alarming {
       opacity: 1 !important;
       z-index: 12;
@@ -820,9 +810,9 @@
     }
 
     .event-status-badge {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 999px;
       flex-shrink: 0;
       white-space: nowrap;
@@ -880,7 +870,7 @@
     }
 
     .event-note {
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       color: #475569;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -900,7 +890,7 @@
     }
     .event-del-btn:hover { color: #dc2626; }
 
-    /* スケジュールエリアの中央に大きく表示する視覚的アラーム */
+    /* A・Bパターン終了時の視覚的アラーム */
     .alarm-banner-stack {
       position: absolute;
       top: 50%;
@@ -909,9 +899,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       z-index: 3000;
-      width: min(640px, 95%);
+      width: min(620px, 95%);
       pointer-events: none;
     }
 
@@ -920,8 +910,8 @@
       width: 100%;
       background: #ffffff;
       border: 6px solid #dc2626;
-      border-radius: 24px;
-      padding: 28px 32px;
+      border-radius: 22px;
+      padding: 28px 30px;
       box-shadow: 0 28px 75px rgba(15, 23, 42, 0.45);
       display: flex;
       flex-direction: column;
@@ -948,7 +938,7 @@
       gap: 8px;
       background: #dc2626;
       color: #ffffff;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
       padding: 7px 18px;
       border-radius: 999px;
@@ -956,7 +946,7 @@
     }
 
     .alarm-banner-title {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: #0f172a;
       line-height: 1.3;
@@ -970,50 +960,16 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .alarm-next-box {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid rgba(15, 23, 42, 0.22);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: left;
-    }
-
-    .alarm-next-label {
-      font-size: 0.85rem;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 0.03em;
-    }
-
-    .alarm-next-content {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.35;
-      word-break: break-word;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .alarm-next-empty {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #475569;
-    }
-
     .alarm-dismiss-btn {
       margin-top: 4px;
       width: 100%;
-      max-width: 280px;
+      max-width: 260px;
       background: #dc2626;
       color: #ffffff;
       border: none;
       border-radius: 14px;
-      padding: 13px 26px;
-      font-size: 1.1rem;
+      padding: 13px 24px;
+      font-size: 1.05rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
@@ -1023,6 +979,75 @@
       filter: brightness(0.92);
       transform: scale(1.02);
     }
+
+    /* メイン枠内に表示する自動生成日報ポップアップ */
+    .report-popup {
+      position: absolute;
+      top: 66px;
+      right: 24px;
+      width: min(460px, calc(100% - 48px));
+      max-height: calc(100% - 88px);
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.24);
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .report-popup.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .report-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .report-popup-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .report-preview {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      min-height: 180px;
+      overflow-y: auto;
+    }
+
+    .btn-outline-sm {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline-sm:hover { background: #f1f5f9; }
 
     /* モーダル */
     .modal-overlay {
@@ -1062,14 +1087,114 @@
       font-weight: 800;
     }
 
-    .confirm-summary-box {
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 12px;
       font-size: 0.8rem;
-      line-height: 1.55;
+      font-weight: 700;
       color: #0f172a;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #0f766e;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .exclude-days-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exclude-days-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exclude-days-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-link-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-link-btn:hover { background: #e2e8f0; }
+
+    .exclude-days-list {
+      max-height: 140px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 8px;
+      padding-right: 2px;
+    }
+
+    .day-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.74rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .day-check-item.off-day {
+      color: #b91c1c;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .day-check-item.excluded-manual {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .day-check-item input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #0f766e;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dashboard-summary-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #134e4a;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .apply-target-preview {
@@ -1120,10 +1245,12 @@
       cursor: pointer;
       transition: all 0.12s ease;
     }
+
     .group-chip-btn:hover {
       background: #e2e8f0;
       color: #0f172a;
     }
+
     .group-chip-btn.active {
       background: #2563eb;
       border-color: #2563eb;
@@ -1163,9 +1290,11 @@
       font-weight: 800;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
+
     .color-swatch-btn:hover {
       transform: scale(1.05);
     }
+
     .color-swatch-btn.selected {
       border-color: #0f172a;
       box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f172a;
@@ -1207,7 +1336,7 @@
   <aside class="side-panel">
     <div class="panel-header">
       <span class="panel-title">定型句パレット</span>
-      <button type="button" class="btn-primary-sm" id="openAddSnippetBtn">＋ 素材追加</button>
+      <button class="btn-primary-sm" id="openAddSnippetBtn">＋ 素材追加</button>
     </div>
 
     <div class="panel-body">
@@ -1217,7 +1346,7 @@
 
     <div class="panel-footer">
       <div class="io-group">
-        <button type="button" class="io-btn" id="exportSnippetsBtn" title="定型句・ABCパターンをJSONでエクスポート">
+        <button type="button" class="io-btn" id="exportSnippetsBtn" title="定型句をJSONでエクスポート">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 14v5h14v-5" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M7 14l5 3 5-3v5H7z" fill="#2563eb" opacity="0.9"/>
@@ -1226,7 +1355,7 @@
           <span>Ex</span>
         </button>
 
-        <button type="button" class="io-btn" id="importSnippetsBtn" title="JSONから定型句・ABCパターンをインポート">
+        <button type="button" class="io-btn" id="importSnippetsBtn" title="JSONから定型句をインポート">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 14v5h14v-5" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M7 14l5 3 5-3v5H7z" fill="#2563eb" opacity="0.9"/>
@@ -1235,7 +1364,7 @@
           <span>In</span>
         </button>
 
-        <button type="button" class="io-btn" id="sysNotifyBtn" title="PCシステム通知の許可・テスト">
+        <button type="button" class="io-btn" id="sysNotifyBtn" title="PCシステム通知の許可・テスト（A・Bパターン用）">
           <span>🔔 通知</span>
         </button>
       </div>
@@ -1249,118 +1378,121 @@
     </div>
   </aside>
 
-  <!-- メイン：A・B・Cパターン 3分割横並びスケジュール -->
-  <main class="main-area">
-    <div class="patterns-grid">
-      <!-- スケジュールの中央に大きく表示するアラームエリア -->
-      <div class="alarm-banner-stack" id="alarmBannerStack" aria-live="assertive"></div>
+  <!-- メイン：3分割タイムバー＆日報ポップアップ -->
+  <main class="main-area" id="mainArea">
+    <!-- A・Bパターン終了時の視覚的アラーム -->
+    <div class="alarm-banner-stack" id="alarmBannerStack" aria-live="assertive"></div>
 
-      <!-- Aパターン -->
-      <section class="pattern-card focused-a" id="cardA" onclick="setActivePattern('A')">
-        <div class="pattern-header-row">
-          <div class="pattern-title-wrap">
-            <span class="pattern-badge a">A</span>
-            <input type="text" id="labelInputA" class="pattern-name-input" value="" placeholder="Aパターン" aria-label="Aパターン名称">
-          </div>
-          <div class="pattern-header-actions">
-            <span class="pattern-meta" id="metaA">0件 / 0h</span>
-            <button type="button" class="btn-alarm-toggle on" id="alarmToggleA" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
-            <button type="button" class="btn-danger-sm" id="clearPatternABtn" onclick="event.stopPropagation()">クリア</button>
-          </div>
-        </div>
-
-        <div class="inline-add-bar" onclick="event.stopPropagation()">
-          <select id="startA" class="inline-select" title="Aパターン開始時刻（24時間表記・10分単位）"></select>
-          <select id="endA" class="inline-select" title="Aパターン終了時刻（24時間表記・10分単位）"></select>
-          <div class="inline-add-row2">
-            <input type="text" id="titleA" class="inline-input" placeholder="Aの予定を入力（Enter追加）">
-            <button type="button" id="addBtnA" class="inline-add-btn">＋追加</button>
-          </div>
-        </div>
-
-        <div class="timeline-scroll" id="timelineA"></div>
-      </section>
-
-      <!-- Bパターン -->
-      <section class="pattern-card" id="cardB" onclick="setActivePattern('B')">
-        <div class="pattern-header-row">
-          <div class="pattern-title-wrap">
-            <span class="pattern-badge b">B</span>
-            <input type="text" id="labelInputB" class="pattern-name-input" value="" placeholder="Bパターン" aria-label="Bパターン名称">
-          </div>
-          <div class="pattern-header-actions">
-            <span class="pattern-meta" id="metaB">0件 / 0h</span>
-            <button type="button" class="btn-alarm-toggle on" id="alarmToggleB" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
-            <button type="button" class="btn-danger-sm" id="clearPatternBBtn" onclick="event.stopPropagation()">クリア</button>
-          </div>
-        </div>
-
-        <div class="inline-add-bar" onclick="event.stopPropagation()">
-          <select id="startB" class="inline-select" title="Bパターン開始時刻（24時間表記・10分単位）"></select>
-          <select id="endB" class="inline-select" title="Bパターン終了時刻（24時間表記・10分単位）"></select>
-          <div class="inline-add-row2">
-            <input type="text" id="titleB" class="inline-input" placeholder="Bの予定を入力（Enter追加）">
-            <button type="button" id="addBtnB" class="inline-add-btn btn-b">＋追加</button>
-          </div>
-        </div>
-
-        <div class="timeline-scroll" id="timelineB"></div>
-      </section>
-
-      <!-- Cパターン -->
-      <section class="pattern-card" id="cardC" onclick="setActivePattern('C')">
-        <div class="pattern-header-row">
-          <div class="pattern-title-wrap">
-            <span class="pattern-badge c">C</span>
-            <input type="text" id="labelInputC" class="pattern-name-input" value="" placeholder="Cパターン" aria-label="Cパターン名称">
-          </div>
-          <div class="pattern-header-actions">
-            <span class="pattern-meta" id="metaC">0件 / 0h</span>
-            <button type="button" class="btn-alarm-toggle on" id="alarmToggleC" onclick="event.stopPropagation()" title="PC時刻と連動した終了アラームのON/OFF">🔔 ON</button>
-            <button type="button" class="btn-danger-sm" id="clearPatternCBtn" onclick="event.stopPropagation()">クリア</button>
-          </div>
-        </div>
-
-        <div class="inline-add-bar" onclick="event.stopPropagation()">
-          <select id="startC" class="inline-select" title="Cパターン開始時刻（24時間表記・10分単位）"></select>
-          <select id="endC" class="inline-select" title="Cパターン終了時刻（24時間表記・10分単位）"></select>
-          <div class="inline-add-row2">
-            <input type="text" id="titleC" class="inline-input" placeholder="Cの予定を入力（Enter追加）">
-            <button type="button" id="addBtnC" class="inline-add-btn btn-c">＋追加</button>
-          </div>
-        </div>
-
-        <div class="timeline-scroll" id="timelineC"></div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ドラッグ＆ドロップ複製 確認ダイアログ -->
-  <div class="modal-overlay" id="confirmDragCloneModal">
-    <div class="modal-box">
-      <div class="modal-title">スケジュールの複製確認</div>
-      <div class="confirm-summary-box" id="dragCloneSummary"></div>
-      <div class="form-row-2">
-        <div>
-          <label class="field-label" for="dragCloneStart">複製先の開始時刻</label>
-          <select id="dragCloneStart" class="form-select"></select>
-        </div>
-        <div>
-          <label class="field-label" for="dragCloneEnd">複製先の終了時刻</label>
-          <select id="dragCloneEnd" class="form-select"></select>
+    <!-- メイン枠内に表示する自動生成日報ポップアップ -->
+    <section class="report-popup" id="reportPopup" role="dialog" aria-label="自動生成 日報プレビュー">
+      <div class="report-popup-header">
+        <span class="calendar-heading">自動生成 日報プレビュー</span>
+        <div class="report-popup-actions">
+          <button class="btn-outline-sm" id="copyReportTextBtn">📋 コピー</button>
+          <button class="btn-outline-sm" id="closeReportPopupBtn" title="閉じる">✕</button>
         </div>
       </div>
+      <div class="report-preview" id="reportPreview"></div>
+    </section>
+
+    <header class="top-bar">
+      <div class="date-nav">
+        <button class="btn-outline-sm" id="prevDayBtn">◀ 前日</button>
+        <input type="date" id="targetDate" class="date-input">
+        <button class="btn-outline-sm" id="nextDayBtn">翌日 ▶</button>
+        <button class="btn-outline-sm" id="todayBtn">今日</button>
+        <input type="text" id="authorName" class="author-input" placeholder="担当者名">
+      </div>
+
+      <div class="action-group">
+        <button type="button" class="btn-report-toggle" id="toggleReportPopupBtn">📝 日報プレビュー</button>
+        <button type="button" class="btn-dashboard" id="openDashboardModalBtn">📊 期間ダッシュボード作成</button>
+      </div>
+    </header>
+
+    <!-- 3分割タイムライン（その日 / Aパターン / Bパターン） -->
+    <section class="calendar-card" id="calendarCard">
+      <div class="calendar-header-row">
+        <span class="calendar-heading" id="calendarHeading">スケジュール（09:00〜19:00 / その日・A・Bパターン）</span>
+        <div class="calendar-header-right">
+          <div class="alarm-toggle-pair">
+            <button type="button" class="btn-alarm-toggle pattern-a on" id="alarmToggleABtn" title="Aパターンの終了アラームON/OFF">🔔 Aアラーム ON</button>
+            <button type="button" class="btn-alarm-toggle pattern-b on" id="alarmToggleBBtn" title="Bパターンの終了アラームON/OFF">🔔 Bアラーム ON</button>
+          </div>
+          <span class="calendar-hint">A・B個別にON/OFF可能</span>
+        </div>
+      </div>
+
+      <!-- ポップアップなしで直接時間・内容・対象バーを選んで追加 -->
+      <div class="inline-add-bar">
+        <select id="quickTarget" class="inline-select" title="追加先タイムバー">
+          <option value="day">その日</option>
+          <option value="patternA">Aパターン</option>
+          <option value="patternB">Bパターン</option>
+        </select>
+        <select id="quickStart" class="inline-select" title="開始時刻（10分単位）"></select>
+        <select id="quickEnd" class="inline-select" title="終了時刻（10分単位）"></select>
+        <input type="text" id="quickTitle" class="inline-input inline-add-title" placeholder="内容を入力してEnterまたは追加（例：定例MTG）">
+        <button type="button" id="quickAddBtn" class="inline-add-btn">＋ 追加</button>
+      </div>
+
+      <div class="columns-scroll-wrap" id="columnsScrollWrap">
+        <div class="three-cols-grid" id="threeColsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 期間ダッシュボード作成モーダル -->
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="modal-box">
+      <div class="modal-title">横並びスケジュールダッシュボードを作成</div>
+
+      <div>
+        <label class="field-label" for="dashTitleInput">ダッシュボードタイトル</label>
+        <input type="text" id="dashTitleInput" class="form-input" placeholder="例：週間スケジュールダッシュボード">
+      </div>
+
+      <div class="form-row-2">
+        <div>
+          <label class="field-label" for="dashStartDate">開始日</label>
+          <input type="date" id="dashStartDate" class="form-input">
+        </div>
+        <div>
+          <label class="field-label" for="dashEndDate">終了日</label>
+          <input type="date" id="dashEndDate" class="form-input">
+        </div>
+      </div>
+
+      <label class="checkbox-row" for="excludeWeekendHoliday">
+        <input type="checkbox" id="excludeWeekendHoliday">
+        <span>土日・祝日を省く</span>
+      </label>
+
+      <div class="exclude-days-panel">
+        <div class="exclude-days-head">
+          <span class="field-label" style="margin-bottom:0;">表示する日（チェックを外すと特定の日を省きます）</span>
+          <div class="exclude-days-actions">
+            <button type="button" class="mini-link-btn" id="checkAllDaysBtn">全選択</button>
+            <button type="button" class="mini-link-btn" id="uncheckAllDaysBtn">全解除</button>
+          </div>
+        </div>
+        <div class="exclude-days-list" id="excludeDayChecklist"></div>
+      </div>
+
+      <div class="dashboard-summary-box" id="dashboardRangeSummary"></div>
+
       <div class="modal-footer">
-        <button type="button" class="btn-outline-sm" id="cancelDragCloneBtn">キャンセル</button>
-        <button type="button" class="btn-primary-sm" id="execDragCloneBtn">複製する</button>
+        <button type="button" class="btn-outline-sm" id="closeDashboardModalBtn">キャンセル</button>
+        <button type="button" class="btn-outline-sm" id="previewDashboardBtn">別タブで開く</button>
+        <button type="button" class="btn-primary-sm" id="downloadDashboardBtn">HTMLをダウンロード</button>
       </div>
     </div>
   </div>
 
-  <!-- 定型句反映前のパターン＆時間帯選択ポップアップ -->
+  <!-- 定型句反映前の対象＆時間帯選択ポップアップ -->
   <div class="modal-overlay" id="applySnippetTimeModal">
     <div class="modal-box">
-      <div class="modal-title">スケジュールに反映するパターンと時間帯を選択</div>
+      <div class="modal-title">反映先のタイムバーと時間帯を選択</div>
 
       <div class="apply-target-preview" id="applySnippetPreview">
         <span class="apply-target-label" id="applySnippetLabel"></span>
@@ -1368,21 +1500,21 @@
       </div>
 
       <div>
-        <label class="field-label" for="applySnippetPattern">反映先パターン</label>
-        <select id="applySnippetPattern" class="form-select">
-          <option value="A">Aパターン</option>
-          <option value="B">Bパターン</option>
-          <option value="C">Cパターン</option>
+        <label class="field-label" for="applySnippetTarget">反映先タイムバー</label>
+        <select id="applySnippetTarget" class="form-select">
+          <option value="day">その日のタイムバー</option>
+          <option value="patternA">Aパターン（アラーム対象）</option>
+          <option value="patternB">Bパターン（アラーム対象）</option>
         </select>
       </div>
 
       <div class="form-row-2">
         <div>
-          <label class="field-label" for="applySnippetStart">開始時刻（24時間表記）</label>
+          <label class="field-label" for="applySnippetStart">開始時刻（10分単位）</label>
           <select id="applySnippetStart" class="form-select"></select>
         </div>
         <div>
-          <label class="field-label" for="applySnippetEnd">終了時刻（24時間表記）</label>
+          <label class="field-label" for="applySnippetEnd">終了時刻（10分単位）</label>
           <select id="applySnippetEnd" class="form-select"></select>
         </div>
       </div>
@@ -1397,15 +1529,24 @@
   <!-- 既存予定の編集モーダル -->
   <div class="modal-overlay" id="editEventModal">
     <div class="modal-box">
-      <div class="modal-title" id="editEventModalTitle">スケジュールを編集</div>
+      <div class="modal-title">スケジュールを編集</div>
+
+      <div>
+        <label class="field-label" for="editTarget">所属タイムバー</label>
+        <select id="editTarget" class="form-select">
+          <option value="day">その日のタイムバー</option>
+          <option value="patternA">Aパターン（アラーム対象）</option>
+          <option value="patternB">Bパターン（アラーム対象）</option>
+        </select>
+      </div>
 
       <div class="form-row-2">
         <div>
-          <label class="field-label" for="editStart">開始時刻（24時間表記）</label>
+          <label class="field-label" for="editStart">開始時刻（10分単位）</label>
           <select id="editStart" class="form-select"></select>
         </div>
         <div>
-          <label class="field-label" for="editEnd">終了時刻（24時間表記）</label>
+          <label class="field-label" for="editEnd">終了時刻（10分単位）</label>
           <select id="editEnd" class="form-select"></select>
         </div>
       </div>
@@ -1422,7 +1563,7 @@
 
       <div>
         <label class="field-label" for="editNote">詳細・メモ</label>
-        <textarea id="editNote" class="form-textarea" rows="3" placeholder="メモや補足など"></textarea>
+        <textarea id="editNote" class="form-textarea" rows="3" placeholder="議事メモや成果など"></textarea>
       </div>
 
       <div class="modal-footer">
@@ -1463,16 +1604,26 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const PATTERN_KEYS = ['A', 'B', 'C'];
-    const STORAGE_PATTERNS = 'ab_pattern_schedule_events_v1';
-    const STORAGE_PATTERN_NAMES = 'ab_pattern_schedule_names_v1';
-    const STORAGE_ALARM_ENABLED = 'ab_pattern_alarm_enabled_v1';
-    const STORAGE_SNIPPETS = 'ab_pattern_schedule_snippets_v1';
+    const STORAGE_EVENTS = 'gcal_daily_report_events_3col_v1';
+    const STORAGE_PATTERNS = 'gcal_daily_report_patterns_ab_v1';
+    const STORAGE_SNIPPETS = 'gcal_daily_report_snippets_30m_v9';
+    const STORAGE_ALARM_A = 'gcal_daily_report_alarm_a_v1';
+    const STORAGE_ALARM_B = 'gcal_daily_report_alarm_b_v1';
 
-    const DAY_START_MIN = 9 * 60;     // 09:00
-    const DAY_END_MIN = 18 * 60;      // 18:00
-    const SLOT_HEIGHT_PX = 36;        // 30分あたりの高さ
-    const STEP_MINUTES = 10;          // 10分単位
+    const TRACK_KEYS = ['day', 'patternA', 'patternB'];
+    const ALARM_TRACKS = new Set(['patternA', 'patternB']);
+
+    const TRACK_META = {
+      day:      { label: 'その日の予定', headClass: 'col-day', hasAlarm: false },
+      patternA: { label: 'Aパターン',   headClass: 'col-a',   hasAlarm: true  },
+      patternB: { label: 'Bパターン',   headClass: 'col-b',   hasAlarm: true  }
+    };
+
+    const DAY_START_MIN = 9 * 60;
+    const DAY_END_MIN = 19 * 60;
+    const SLOT_HEIGHT_PX = 36;
+    const STEP_MINUTES = 10;
+    const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
     const COLOR_PALETTE_10 = [
       { id: 'aka',     name: '赤',   border: '#dc2626', bg: '#fee2e2', text: '#991b1b' },
@@ -1488,47 +1639,69 @@
     ];
 
     function getColorTheme(colorId) {
-      return COLOR_PALETTE_10.find(c => c.id === colorId) || COLOR_PALETTE_10.find(c => c.id === 'ao') || COLOR_PALETTE_10[0];
+      const found = COLOR_PALETTE_10.find(c => c.id === colorId);
+      return found || COLOR_PALETTE_10.find(c => c.id === 'ao') || COLOR_PALETTE_10[0];
     }
 
-    function getDefaultPatternName(key) {
-      return `${key}パターン`;
-    }
-
-    function getDisplayPatternName(key) {
-      const val = (patternNames[key] || '').trim();
-      return val || getDefaultPatternName(key);
-    }
-
-    let patternsData = { A: [], B: [], C: [] };
-    let patternNames = { A: '', B: '', C: '' };
-    let alarmEnabled = { A: true, B: true, C: true };
+    let eventsByDate = {};
+    let patternEvents = { patternA: [], patternB: [] };
     let snippets = [];
+    let alarmEnabledA = true;
+    let alarmEnabledB = true;
 
-    let activePattern = 'A';
+    let currentDateStr = '';
     let pendingSnippet = null;
-    let pendingDragClone = null;
-    let draggedEventInfo = null;
 
-    let editingPatternKey = null;
     let editingEventId = null;
+    let editingEventTrack = 'day';
     let editingEventColor = 'ao';
 
     let editingSnippetId = null;
     let selectedSnippetColor = 'ao';
     let selectedIndex = 'ALL';
 
+    let manuallyExcludedDates = new Set();
+
     const activeAlarms = new Map();
     const dismissedAlarmKeys = new Set();
     const systemNotifiedKeys = new Set();
     let lastRenderedMinute = -1;
+
+    function isTrackAlarmEnabled(track) {
+      if (track === 'patternA') return Boolean(alarmEnabledA);
+      if (track === 'patternB') return Boolean(alarmEnabledB);
+      return false;
+    }
+
+    function getTrackEvents(track) {
+      if (track === 'patternA') {
+        if (!Array.isArray(patternEvents.patternA)) patternEvents.patternA = [];
+        return patternEvents.patternA;
+      }
+      if (track === 'patternB') {
+        if (!Array.isArray(patternEvents.patternB)) patternEvents.patternB = [];
+        return patternEvents.patternB;
+      }
+      if (!Array.isArray(eventsByDate[currentDateStr])) eventsByDate[currentDateStr] = [];
+      return eventsByDate[currentDateStr];
+    }
+
+    function setTrackEvents(track, nextList) {
+      if (track === 'patternA') {
+        patternEvents.patternA = nextList;
+      } else if (track === 'patternB') {
+        patternEvents.patternB = nextList;
+      } else {
+        eventsByDate[currentDateStr] = nextList;
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     function escapeHTML(str) {
@@ -1538,21 +1711,23 @@
       }[tag] || tag));
     }
 
-    function minutesToTimeStr(mins) {
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function timeStrToMinutes(str) {
-      const [h, m] = (str || '09:00').split(':').map(Number);
-      const safeH = isNaN(h) ? 9 : Math.max(0, Math.min(24, h));
-      const safeM = isNaN(m) ? 0 : Math.max(0, Math.min(59, m));
-      return safeH * 60 + safeM;
+    function formatDateJp(dateKey) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateKey || ''));
+      if (!match) return String(dateKey || '');
+      return `${match[1]}年${match[2]}月${match[3]}日`;
     }
 
-    function clampToDayMinutes(mins) {
-      return Math.max(DAY_START_MIN, Math.min(DAY_END_MIN, mins));
+    function getWeekdayJp(dateKey) {
+      const d = new Date(`${dateKey}T00:00:00`);
+      if (isNaN(d.getTime())) return '';
+      return WEEKDAYS_JP[d.getDay()];
     }
 
     function getNowMinutes() {
@@ -1560,44 +1735,23 @@
       return now.getHours() * 60 + now.getMinutes();
     }
 
-    function getTodayDateStamp() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    function setReportPopupOpen(open) {
+      const popup = document.getElementById('reportPopup');
+      const btn = document.getElementById('toggleReportPopupBtn');
+      if (!popup || !btn) return;
+      popup.classList.toggle('open', Boolean(open));
+      btn.classList.toggle('active', Boolean(open));
+      if (open) {
+        renderReportPreview();
+      }
     }
 
-    // ===== 次のスケジュール検索 =====
-    function findNextSchedule(patternKey, currentEvent) {
-      const list = patternsData[patternKey] || [];
-      const curEndMin = timeStrToMinutes(currentEvent.end);
-      const curStartMin = timeStrToMinutes(currentEvent.start);
-
-      const candidates = list
-        .filter(ev => {
-          if (ev.id === currentEvent.id) return false;
-          const sMin = timeStrToMinutes(ev.start);
-          if (sMin > curEndMin) return true;
-          if (sMin === curEndMin && sMin >= curStartMin) return true;
-          return false;
-        })
-        .sort((a, b) => {
-          const sa = timeStrToMinutes(a.start);
-          const sb = timeStrToMinutes(b.start);
-          if (sa !== sb) return sa - sb;
-          return timeStrToMinutes(a.end) - timeStrToMinutes(b.end);
-        });
-
-      const nextEv = candidates[0];
-      if (!nextEv) return null;
-      return {
-        id: nextEv.id,
-        start: nextEv.start,
-        end: nextEv.end,
-        title: nextEv.title,
-        color: getColorTheme(nextEv.color).id
-      };
+    function toggleReportPopup() {
+      const popup = document.getElementById('reportPopup');
+      if (!popup) return;
+      setReportPopupOpen(!popup.classList.contains('open'));
     }
 
-    // ===== システム通知（Web Notifications API / GitHub HTTPS環境向け） =====
     function updateSysNotifyButtonUI() {
       const btn = document.getElementById('sysNotifyBtn');
       if (!btn) return;
@@ -1620,15 +1774,12 @@
 
     function sendSystemNotification(alarm) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+      const trackLabel = TRACK_META[alarm.track]?.label || alarm.track;
       try {
-        const pName = getDisplayPatternName(alarm.patternKey);
-        const nextLine = alarm.nextEvent
-          ? `\n▶ 次の予定：${alarm.nextEvent.start}〜${alarm.nextEvent.end} ${alarm.nextEvent.title}`
-          : '\n▶ 次の予定：なし';
-        const n = new Notification(`⏰ 終了時刻アラーム`, {
-          body: `${alarm.title}（${alarm.start} 〜 ${alarm.end}）が終了しました${nextLine}`,
+        const n = new Notification(`⏰ 終了アラーム（${trackLabel}）`, {
+          body: `${alarm.title}\n${alarm.start} 〜 ${alarm.end} が終了しました`,
           requireInteraction: true,
-          tag: `abc-schedule-${alarm.patternKey}-${alarm.eventId || alarm.title}-${alarm.end}`
+          tag: `daily-report-${alarm.track}-${alarm.eventId || alarm.title}-${alarm.end}`
         });
         n.onclick = () => {
           window.focus();
@@ -1652,13 +1803,11 @@
         updateSysNotifyButtonUI();
         if (showFeedback) {
           sendSystemNotification({
-            patternKey: activePattern,
+            track: 'patternA',
             eventId: 'test',
-            title: '通知テスト：スケジュール終了アラーム',
+            title: '通知テスト：A/Bパターン終了アラーム',
             start: '09:00',
-            end: '09:30',
-            color: 'ao',
-            nextEvent: { start: '09:30', end: '10:00', title: '次の予定サンプル' }
+            end: '09:10'
           });
           showToast('システム通知テストを送信しました');
         }
@@ -1677,13 +1826,11 @@
         if (showFeedback) {
           if (result === 'granted') {
             sendSystemNotification({
-              patternKey: activePattern,
+              track: 'patternA',
               eventId: 'test-granted',
-              title: 'システム通知が有効になりました',
+              title: 'システム通知が有効になりました（A・Bパターン）',
               start: '09:00',
-              end: '09:30',
-              color: 'ao',
-              nextEvent: null
+              end: '09:10'
             });
             showToast('システム通知を許可しました');
           } else {
@@ -1695,6 +1842,252 @@
         updateSysNotifyButtonUI();
         return 'default';
       }
+    }
+
+    function syncAlarmStateUI() {
+      const btnA = document.getElementById('alarmToggleABtn');
+      const btnB = document.getElementById('alarmToggleBBtn');
+      if (btnA) {
+        btnA.classList.toggle('on', alarmEnabledA);
+        btnA.textContent = alarmEnabledA ? '🔔 Aアラーム ON' : '🔕 Aアラーム OFF';
+      }
+      if (btnB) {
+        btnB.classList.toggle('on', alarmEnabledB);
+        btnB.textContent = alarmEnabledB ? '🔔 Bアラーム ON' : '🔕 Bアラーム OFF';
+      }
+    }
+
+    function buildAlarmKey(track, ev) {
+      return `${track}_${ev.id}_${ev.end}`;
+    }
+
+    function isEventAlarming(track, evId) {
+      if (!ALARM_TRACKS.has(track) || !isTrackAlarmEnabled(track)) return false;
+      for (const item of activeAlarms.values()) {
+        if (item.track === track && item.eventId === evId) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function renderAlarmBanners() {
+      const stack = document.getElementById('alarmBannerStack');
+      if (!stack) return;
+      stack.innerHTML = '';
+
+      activeAlarms.forEach((alarm, alarmKey) => {
+        const theme = getColorTheme(alarm.color);
+        const trackLabel = TRACK_META[alarm.track]?.label || alarm.track;
+        const banner = document.createElement('div');
+        banner.className = 'alarm-banner';
+        banner.style.borderColor = theme.border;
+        banner.style.backgroundColor = theme.bg;
+        banner.style.boxShadow = `0 28px 75px rgba(15, 23, 42, 0.35), 0 0 0 8px ${theme.bg}`;
+
+        banner.innerHTML = `
+          <span class="alarm-banner-badge" style="background:${theme.border}; color:#ffffff;">⏰ ${escapeHTML(trackLabel)} 終了アラーム</span>
+          <div class="alarm-banner-title" style="color:${theme.text};">${escapeHTML(alarm.title)}</div>
+          <div class="alarm-banner-sub" style="color:${theme.text};">${escapeHTML(alarm.start)} 〜 ${escapeHTML(alarm.end)} が終了しました</div>
+          <button type="button" class="alarm-dismiss-btn" style="background:${theme.border}; color:#ffffff;">確認（閉じる）</button>
+        `;
+
+        banner.querySelector('.alarm-dismiss-btn').onclick = () => {
+          dismissAlarm(alarmKey);
+        };
+
+        stack.appendChild(banner);
+      });
+
+      const card = document.getElementById('calendarCard');
+      if (card) {
+        card.classList.toggle('alarm-ringing-card', activeAlarms.size > 0);
+      }
+    }
+
+    function dismissAlarm(alarmKey) {
+      activeAlarms.delete(alarmKey);
+      dismissedAlarmKeys.add(alarmKey);
+      renderAlarmBanners();
+      renderTimeline();
+    }
+
+    function clearAlarmsForEvent(track, eventId) {
+      if (!ALARM_TRACKS.has(track)) return;
+      let changed = false;
+      for (const [key, item] of activeAlarms.entries()) {
+        if (item.track === track && item.eventId === eventId) {
+          activeAlarms.delete(key);
+          changed = true;
+        }
+      }
+      if (changed) {
+        renderAlarmBanners();
+      }
+    }
+
+    function checkScheduleAlarms() {
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const clockStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      const clockEl = document.getElementById('liveClockText');
+      if (clockEl) clockEl.textContent = clockStr;
+
+      let stateChanged = false;
+
+      ['patternA', 'patternB'].forEach(track => {
+        if (!isTrackAlarmEnabled(track)) {
+          for (const [key, item] of activeAlarms.entries()) {
+            if (item.track === track) {
+              activeAlarms.delete(key);
+              stateChanged = true;
+            }
+          }
+          return;
+        }
+
+        const list = getTrackEvents(track);
+        list.forEach(ev => {
+          const endM = timeStrToMinutes(ev.end);
+          const alarmKey = buildAlarmKey(track, ev);
+          if (nowMin >= endM && nowMin <= endM + 1 && !dismissedAlarmKeys.has(alarmKey) && !activeAlarms.has(alarmKey)) {
+            const alarmObj = {
+              track,
+              eventId: ev.id,
+              title: ev.title,
+              start: ev.start,
+              end: ev.end,
+              color: getColorTheme(ev.color).id
+            };
+            activeAlarms.set(alarmKey, alarmObj);
+            stateChanged = true;
+
+            if (!systemNotifiedKeys.has(alarmKey)) {
+              systemNotifiedKeys.add(alarmKey);
+              sendSystemNotification(alarmObj);
+            }
+          }
+        });
+      });
+
+      if (stateChanged) {
+        renderAlarmBanners();
+        renderTimeline();
+      } else if (nowMin !== lastRenderedMinute) {
+        lastRenderedMinute = nowMin;
+        renderTimeline();
+      }
+    }
+
+    function getJapaneseHolidayName(dateKey) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateKey || ''));
+      if (!match) return null;
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const d = new Date(year, month - 1, day);
+      if (isNaN(d.getTime())) return null;
+
+      const nthMonday = (m, nth) => {
+        const first = new Date(year, m - 1, 1);
+        const firstDow = first.getDay();
+        const offset = (1 - firstDow + 7) % 7;
+        return 1 + offset + (nth - 1) * 7;
+      };
+
+      const vernalEquinox = year >= 1980 && year <= 2099
+        ? Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4))
+        : 20;
+      const autumnEquinox = year >= 1980 && year <= 2099
+        ? Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4))
+        : 23;
+
+      const fixedMap = new Map([
+        ['01-01', '元日'],
+        [`01-${String(nthMonday(1, 2)).padStart(2, '0')}`, '成人の日'],
+        ['02-11', '建国記念の日'],
+        ['02-23', '天皇誕生日'],
+        [`03-${String(vernalEquinox).padStart(2, '0')}`, '春分の日'],
+        ['04-29', '昭和の日'],
+        ['05-03', '憲法記念日'],
+        ['05-04', 'みどりの日'],
+        ['05-05', 'こどもの日'],
+        [`07-${String(nthMonday(7, 3)).padStart(2, '0')}`, '海の日'],
+        ['08-11', '山の日'],
+        [`09-${String(nthMonday(9, 3)).padStart(2, '0')}`, '敬老の日'],
+        [`09-${String(autumnEquinox).padStart(2, '0')}`, '秋分の日'],
+        [`10-${String(nthMonday(10, 2)).padStart(2, '0')}`, 'スポーツの日'],
+        ['11-03', '文化の日'],
+        ['11-23', '勤労感謝の日']
+      ]);
+
+      if (year === 2020 && month === 8 && day === 10) return '山の日';
+      if (year === 2021 && month === 8 && day === 8) return '山の日';
+
+      const mdKey = `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (fixedMap.has(mdKey)) {
+        return fixedMap.get(mdKey);
+      }
+
+      if (d.getDay() === 1) {
+        const prev = new Date(year, month - 1, day - 1);
+        const prevKey = formatDateKey(prev);
+        if (prevKey !== dateKey && getJapaneseHolidayName(prevKey)) {
+          return '振替休日';
+        }
+      }
+      return null;
+    }
+
+    function isWeekendOrHoliday(dateKey) {
+      const d = new Date(`${dateKey}T00:00:00`);
+      if (isNaN(d.getTime())) return false;
+      const dow = d.getDay();
+      if (dow === 0 || dow === 6) return true;
+      return Boolean(getJapaneseHolidayName(dateKey));
+    }
+
+    function enumerateDateKeys(startKey, endKey, maxDays = 62) {
+      const startD = new Date(`${startKey}T00:00:00`);
+      const endD = new Date(`${endKey}T00:00:00`);
+      if (isNaN(startD.getTime()) || isNaN(endD.getTime()) || endD < startD) {
+        return { keys: [], tooLong: false };
+      }
+      const keys = [];
+      const cur = new Date(startD);
+      while (cur <= endD) {
+        keys.push(formatDateKey(cur));
+        if (keys.length > maxDays) {
+          return { keys: [], tooLong: true };
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return { keys, tooLong: false };
+    }
+
+    function getSelectedDashboardDateKeys(startKey, endKey) {
+      const { keys, tooLong } = enumerateDateKeys(startKey, endKey, 62);
+      if (tooLong || !keys.length) {
+        return { keys: [], tooLong };
+      }
+      const skipWeekendHoliday = document.getElementById('excludeWeekendHoliday').checked;
+      const filtered = keys.filter(k => {
+        if (skipWeekendHoliday && isWeekendOrHoliday(k)) return false;
+        if (manuallyExcludedDates.has(k)) return false;
+        return true;
+      });
+      return { keys: filtered, tooLong: false };
+    }
+
+    function minutesToTimeStr(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function timeStrToMinutes(str) {
+      const [h, m] = (str || '09:00').split(':').map(Number);
+      return (isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m);
     }
 
     function getTenMinuteSlots() {
@@ -1717,7 +2110,7 @@
       const groups = new Map();
       minuteList.forEach(m => {
         const hour = Math.floor(m / 60);
-        const label = `${String(hour).padStart(2, '0')}時台`;
+        const label = (m === DAY_END_MIN) ? '19時' : `${hour}時台`;
         if (!groups.has(label)) {
           groups.set(label, []);
         }
@@ -1737,8 +2130,8 @@
       return html;
     }
 
-    function getBookedRanges(patternKey, excludeEventId = null) {
-      const list = patternsData[patternKey] || [];
+    function getBookedRanges(track, excludeEventId = null) {
+      const list = getTrackEvents(track);
       return list
         .filter(ev => !excludeEventId || ev.id !== excludeEventId)
         .map(ev => {
@@ -1748,8 +2141,78 @@
         });
     }
 
-    function hasRangeOverlap(startM, endM, ranges) {
-      return ranges.some(r => startM < r.end && endM > r.start);
+    function isStartTimeBooked(candidateStartM, ranges) {
+      const minEndM = candidateStartM + STEP_MINUTES;
+      return ranges.some(r => candidateStartM < r.end && minEndM > r.start);
+    }
+
+    function isEndTimeBlocked(startM, candidateEndM, ranges) {
+      if (candidateEndM <= startM) return true;
+      return ranges.some(r => startM < r.end && candidateEndM > r.start);
+    }
+
+    function findFirstAvailableSlot(ranges) {
+      const slots = getTenMinuteSlots();
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i];
+        const e = s + STEP_MINUTES;
+        if (!ranges.some(r => s < r.end && e > r.start)) {
+          return { start: s, end: e };
+        }
+      }
+      return null;
+    }
+
+    function applyDisabledToPair(track, startSelectId, endSelectId, excludeEventId = null, autoPickIfCurrentBooked = false) {
+      const startSel = document.getElementById(startSelectId);
+      const endSel = document.getElementById(endSelectId);
+      if (!startSel || !endSel) return;
+
+      const ranges = getBookedRanges(track, excludeEventId);
+      let sMin = timeStrToMinutes(startSel.value);
+
+      if (autoPickIfCurrentBooked && isStartTimeBooked(sMin, ranges)) {
+        const free = findFirstAvailableSlot(ranges);
+        if (free) {
+          sMin = free.start;
+          startSel.value = minutesToTimeStr(free.start);
+          endSel.value = minutesToTimeStr(free.end);
+        }
+      }
+
+      Array.from(startSel.options).forEach(opt => {
+        const optMin = timeStrToMinutes(opt.value);
+        const booked = isStartTimeBooked(optMin, ranges);
+        opt.disabled = booked && opt.value !== startSel.value;
+      });
+
+      const currentStart = timeStrToMinutes(startSel.value);
+      Array.from(endSel.options).forEach(opt => {
+        const optMin = timeStrToMinutes(opt.value);
+        const blocked = isEndTimeBlocked(currentStart, optMin, ranges);
+        opt.disabled = blocked && opt.value !== endSel.value;
+      });
+
+      const curEnd = timeStrToMinutes(endSel.value);
+      if (isEndTimeBlocked(currentStart, curEnd, ranges)) {
+        const nextAllowed = Array.from(endSel.options).find(o => !o.disabled);
+        if (nextAllowed) {
+          endSel.value = nextAllowed.value;
+        }
+      }
+    }
+
+    function refreshAllTimeSelectDisabledStates(autoPickQuick = false) {
+      const quickTrack = document.getElementById('quickTarget')?.value || 'day';
+      applyDisabledToPair(quickTrack, 'quickStart', 'quickEnd', null, autoPickQuick);
+
+      const snipTrack = document.getElementById('applySnippetTarget')?.value || 'day';
+      applyDisabledToPair(snipTrack, 'applySnippetStart', 'applySnippetEnd', null, false);
+
+      if (editingEventId) {
+        const editTrack = document.getElementById('editTarget')?.value || editingEventTrack;
+        applyDisabledToPair(editTrack, 'editStart', 'editEnd', editingEventId, false);
+      }
     }
 
     function getExistingGroups() {
@@ -1813,57 +2276,40 @@
       const startOpts = buildTimeOptionsHtml(slots);
       const endOpts = buildTimeOptionsHtml(endSlots);
 
-      ['startA', 'startB', 'startC', 'applySnippetStart', 'editStart', 'dragCloneStart'].forEach(id => {
-        document.getElementById(id).innerHTML = startOpts;
-      });
-      ['endA', 'endB', 'endC', 'applySnippetEnd', 'editEnd', 'dragCloneEnd'].forEach(id => {
-        document.getElementById(id).innerHTML = endOpts;
-      });
+      document.getElementById('quickStart').innerHTML = startOpts;
+      document.getElementById('quickEnd').innerHTML = endOpts;
+      document.getElementById('applySnippetStart').innerHTML = startOpts;
+      document.getElementById('applySnippetEnd').innerHTML = endOpts;
+      document.getElementById('editStart').innerHTML = startOpts;
+      document.getElementById('editEnd').innerHTML = endOpts;
 
-      PATTERN_KEYS.forEach(key => {
-        document.getElementById(`start${key}`).value = '09:00';
-        document.getElementById(`end${key}`).value = '09:30';
-      });
+      document.getElementById('quickStart').value = '09:00';
+      document.getElementById('quickEnd').value = '09:10';
     }
 
     function loadState() {
+      try { eventsByDate = JSON.parse(localStorage.getItem(STORAGE_EVENTS) || '{}'); } catch (e) { eventsByDate = {}; }
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_PATTERNS) || '{"A":[],"B":[],"C":[]}');
-        patternsData = {
-          A: Array.isArray(raw.A) ? raw.A : [],
-          B: Array.isArray(raw.B) ? raw.B : [],
-          C: Array.isArray(raw.C) ? raw.C : []
+        const parsedPat = JSON.parse(localStorage.getItem(STORAGE_PATTERNS) || '{}');
+        patternEvents = {
+          patternA: Array.isArray(parsedPat.patternA) ? parsedPat.patternA : [],
+          patternB: Array.isArray(parsedPat.patternB) ? parsedPat.patternB : []
         };
       } catch (e) {
-        patternsData = { A: [], B: [], C: [] };
+        patternEvents = { patternA: [], patternB: [] };
       }
-
+      try { snippets = JSON.parse(localStorage.getItem(STORAGE_SNIPPETS) || '[]'); } catch (e) { snippets = []; }
       try {
-        const names = JSON.parse(localStorage.getItem(STORAGE_PATTERN_NAMES) || '{}');
-        patternNames = {
-          A: names.A ? String(names.A) : '',
-          B: names.B ? String(names.B) : '',
-          C: names.C ? String(names.C) : ''
-        };
+        const rawA = localStorage.getItem(STORAGE_ALARM_A);
+        alarmEnabledA = rawA !== null ? JSON.parse(rawA) : true;
       } catch (e) {
-        patternNames = { A: '', B: '', C: '' };
+        alarmEnabledA = true;
       }
-
       try {
-        const alarms = JSON.parse(localStorage.getItem(STORAGE_ALARM_ENABLED) || '{}');
-        alarmEnabled = {
-          A: alarms.A !== undefined ? Boolean(alarms.A) : true,
-          B: alarms.B !== undefined ? Boolean(alarms.B) : true,
-          C: alarms.C !== undefined ? Boolean(alarms.C) : true
-        };
+        const rawB = localStorage.getItem(STORAGE_ALARM_B);
+        alarmEnabledB = rawB !== null ? JSON.parse(rawB) : true;
       } catch (e) {
-        alarmEnabled = { A: true, B: true, C: true };
-      }
-
-      try {
-        snippets = JSON.parse(localStorage.getItem(STORAGE_SNIPPETS) || '[]');
-      } catch (e) {
-        snippets = [];
+        alarmEnabledB = true;
       }
 
       if (!snippets.length) {
@@ -1877,365 +2323,67 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_PATTERNS, JSON.stringify(patternsData));
-      localStorage.setItem(STORAGE_PATTERN_NAMES, JSON.stringify(patternNames));
-      localStorage.setItem(STORAGE_ALARM_ENABLED, JSON.stringify(alarmEnabled));
+      localStorage.setItem(STORAGE_EVENTS, JSON.stringify(eventsByDate));
+      localStorage.setItem(STORAGE_PATTERNS, JSON.stringify(patternEvents));
       localStorage.setItem(STORAGE_SNIPPETS, JSON.stringify(snippets));
+      localStorage.setItem(STORAGE_ALARM_A, JSON.stringify(Boolean(alarmEnabledA)));
+      localStorage.setItem(STORAGE_ALARM_B, JSON.stringify(Boolean(alarmEnabledB)));
     }
 
-    function syncPatternStateUI() {
-      PATTERN_KEYS.forEach(key => {
-        const inputEl = document.getElementById(`labelInput${key}`);
-        inputEl.placeholder = getDefaultPatternName(key);
-        if (document.activeElement !== inputEl) {
-          inputEl.value = patternNames[key] || '';
-        }
-      });
-
-      const sel = document.getElementById('applySnippetPattern');
-      sel.options[0].textContent = getDisplayPatternName('A');
-      sel.options[1].textContent = getDisplayPatternName('B');
-      sel.options[2].textContent = getDisplayPatternName('C');
-
-      PATTERN_KEYS.forEach(key => {
-        const isOn = Boolean(alarmEnabled[key]);
-        const btn = document.getElementById(`alarmToggle${key}`);
-        const card = document.getElementById(`card${key}`);
-
-        btn.classList.toggle('on', isOn);
-        btn.textContent = isOn ? '🔔 ON' : '🔕 OFF';
-
-        card.classList.toggle('alarm-off-state', !isOn);
-      });
-    }
-
-    function setActivePattern(key) {
-      activePattern = PATTERN_KEYS.includes(key) ? key : 'A';
-      document.getElementById('cardA').classList.toggle('focused-a', activePattern === 'A');
-      document.getElementById('cardB').classList.toggle('focused-b', activePattern === 'B');
-      document.getElementById('cardC').classList.toggle('focused-c', activePattern === 'C');
-    }
-
-    // ===== ドラッグ＆ドロップ複製（同一パターン内・別パターン間対応＋確認ダイアログ） =====
-    function computeDropStartMinutes(timelineScrollEl, clientY) {
-      const firstRow = timelineScrollEl.querySelector('.slot-row:not(.end-cap-row)');
-      const refEl = firstRow || timelineScrollEl.querySelector('.timeline-inner') || timelineScrollEl;
-      const rect = refEl.getBoundingClientRect();
-      const relY = Math.max(0, clientY - rect.top);
-      const rawMin = DAY_START_MIN + (relY / SLOT_HEIGHT_PX) * 30;
-      const snapped = Math.round(rawMin / STEP_MINUTES) * STEP_MINUTES;
-      return Math.max(DAY_START_MIN, Math.min(DAY_END_MIN - STEP_MINUTES, snapped));
-    }
-
-    function hideAllDropGuides() {
-      PATTERN_KEYS.forEach(k => {
-        document.getElementById(`card${k}`).classList.remove('drag-over-target');
-        const guide = document.getElementById(`dropGuide${k}`);
-        if (guide) guide.classList.remove('visible');
-      });
-    }
-
-    function updateDropGuide(targetPatternKey, timelineScrollEl, clientY) {
-      hideAllDropGuides();
-      if (!draggedEventInfo) return;
-      document.getElementById(`card${targetPatternKey}`).classList.add('drag-over-target');
-      const guide = document.getElementById(`dropGuide${targetPatternKey}`);
-      if (!guide) return;
-
-      const sMin = computeDropStartMinutes(timelineScrollEl, clientY);
-      const durationMin = Math.max(STEP_MINUTES, draggedEventInfo.durationMin);
-      const eMin = Math.min(DAY_END_MIN, sMin + durationMin);
-      const topPx = Math.round(((sMin - DAY_START_MIN) / 30) * SLOT_HEIGHT_PX);
-      const heightPx = Math.max(18, Math.round(((eMin - sMin) / 30) * SLOT_HEIGHT_PX));
-
-      guide.style.top = `${topPx}px`;
-      guide.style.height = `${heightPx}px`;
-      guide.textContent = `複製先：${minutesToTimeStr(sMin)} 〜 ${minutesToTimeStr(eMin)}`;
-      guide.classList.add('visible');
-    }
-
-    function openDragCloneConfirmModal(sourcePatternKey, ev, targetPatternKey, droppedStartMin) {
-      const sourceStartM = timeStrToMinutes(ev.start);
-      const sourceEndM = Math.max(sourceStartM + STEP_MINUTES, timeStrToMinutes(ev.end));
-      const durationMin = sourceEndM - sourceStartM;
-
-      const sMin = Math.max(DAY_START_MIN, Math.min(DAY_END_MIN - STEP_MINUTES, droppedStartMin));
-      const eMin = Math.max(sMin + STEP_MINUTES, Math.min(DAY_END_MIN, sMin + durationMin));
-
-      pendingDragClone = {
-        sourcePatternKey,
-        targetPatternKey,
-        event: { ...ev },
-        start: minutesToTimeStr(sMin),
-        end: minutesToTimeStr(eMin)
-      };
-
-      const relationText = (sourcePatternKey === targetPatternKey)
-        ? '同じパターン内へ複製'
-        : `${escapeHTML(getDisplayPatternName(sourcePatternKey))} → ${escapeHTML(getDisplayPatternName(targetPatternKey))} へ複製`;
-
-      document.getElementById('dragCloneSummary').innerHTML = `
-        <strong>操作：</strong>${relationText}<br>
-        <strong>予定：</strong>${escapeHTML(ev.title)}（元：${escapeHTML(ev.start)}〜${escapeHTML(ev.end)}）
-      `;
-
-      document.getElementById('dragCloneStart').value = minutesToTimeStr(sMin);
-      document.getElementById('dragCloneEnd').value = minutesToTimeStr(eMin);
-
-      document.getElementById('confirmDragCloneModal').classList.add('show');
-    }
-
-    function wireTimelineDragAndDrop(patternKey) {
-      const scrollEl = document.getElementById(`timeline${patternKey}`);
-
-      scrollEl.addEventListener('dragover', e => {
-        if (!draggedEventInfo) return;
-        e.preventDefault();
-        if (e.dataTransfer) {
-          e.dataTransfer.dropEffect = 'copy';
-        }
-        updateDropGuide(patternKey, scrollEl, e.clientY);
-      });
-
-      scrollEl.addEventListener('dragleave', e => {
-        if (!scrollEl.contains(e.relatedTarget)) {
-          document.getElementById(`card${patternKey}`).classList.remove('drag-over-target');
-          const guide = document.getElementById(`dropGuide${patternKey}`);
-          if (guide) guide.classList.remove('visible');
-        }
-      });
-
-      scrollEl.addEventListener('drop', e => {
-        e.preventDefault();
-        const droppedStartMin = computeDropStartMinutes(scrollEl, e.clientY);
-        const info = draggedEventInfo;
-        draggedEventInfo = null;
-        hideAllDropGuides();
-        document.querySelectorAll('.event-block.dragging-source').forEach(el => el.classList.remove('dragging-source'));
-
-        if (!info) return;
-        const sourceEv = (patternsData[info.sourcePatternKey] || []).find(item => item.id === info.eventId);
-        if (!sourceEv) return;
-
-        openDragCloneConfirmModal(info.sourcePatternKey, sourceEv, patternKey, droppedStartMin);
-      });
-    }
-
-    // ===== PC時刻連動 視覚的アラーム＆システム通知 =====
-    function buildAlarmKey(patternKey, ev) {
-      return `${getTodayDateStamp()}_${patternKey}_${ev.id}_${ev.end}`;
-    }
-
-    function isEventAlarming(patternKey, evId) {
-      for (const item of activeAlarms.values()) {
-        if (item.patternKey === patternKey && item.eventId === evId) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    function renderAlarmBanners() {
-      const stack = document.getElementById('alarmBannerStack');
-      stack.innerHTML = '';
-
-      activeAlarms.forEach((alarm, alarmKey) => {
-        const theme = getColorTheme(alarm.color);
-        const nextTheme = alarm.nextEvent ? getColorTheme(alarm.nextEvent.color) : null;
-        const banner = document.createElement('div');
-        banner.className = 'alarm-banner';
-        banner.style.borderColor = theme.border;
-        banner.style.backgroundColor = theme.bg;
-        banner.style.boxShadow = `0 28px 75px rgba(15, 23, 42, 0.35), 0 0 0 8px ${theme.bg}`;
-
-        const nextBlockHtml = alarm.nextEvent
-          ? `
-            <div class="alarm-next-box" style="border-color:${nextTheme.border};">
-              <div class="alarm-next-label" style="color:${nextTheme.text};">▶ 次のスケジュール</div>
-              <div class="alarm-next-content" style="color:${nextTheme.text};">${escapeHTML(alarm.nextEvent.start)} 〜 ${escapeHTML(alarm.nextEvent.end)} ${escapeHTML(alarm.nextEvent.title)}</div>
-            </div>
-          `
-          : `
-            <div class="alarm-next-box">
-              <div class="alarm-next-label">▶ 次のスケジュール</div>
-              <div class="alarm-next-empty">このパターンの後続予定はありません</div>
-            </div>
-          `;
-
-        banner.innerHTML = `
-          <span class="alarm-banner-badge" style="background:${theme.border}; color:#ffffff;">⏰ 終了時刻アラーム（${escapeHTML(getDisplayPatternName(alarm.patternKey))}）</span>
-          <div class="alarm-banner-title" style="color:${theme.text};">${escapeHTML(alarm.title)}</div>
-          <div class="alarm-banner-sub" style="color:${theme.text};">${escapeHTML(alarm.start)} 〜 ${escapeHTML(alarm.end)} が終了しました</div>
-          ${nextBlockHtml}
-          <button type="button" class="alarm-dismiss-btn" style="background:${theme.border}; color:#ffffff;">確認（閉じる）</button>
-        `;
-
-        banner.querySelector('.alarm-dismiss-btn').onclick = () => {
-          dismissAlarm(alarmKey);
-        };
-
-        stack.appendChild(banner);
-      });
-
-      PATTERN_KEYS.forEach(key => {
-        const hasRing = Array.from(activeAlarms.values()).some(a => a.patternKey === key);
-        document.getElementById(`card${key}`).classList.toggle('alarm-ringing-card', hasRing);
-      });
-    }
-
-    function dismissAlarm(alarmKey) {
-      activeAlarms.delete(alarmKey);
-      dismissedAlarmKeys.add(alarmKey);
-      renderAlarmBanners();
-      PATTERN_KEYS.forEach(renderTimeline);
-    }
-
-    function clearAlarmsForEvent(patternKey, eventId) {
-      let changed = false;
-      for (const [key, item] of activeAlarms.entries()) {
-        if (item.patternKey === patternKey && item.eventId === eventId) {
-          activeAlarms.delete(key);
-          changed = true;
-        }
-      }
-      if (changed) {
-        renderAlarmBanners();
-      }
-    }
-
-    function checkScheduleAlarms() {
-      const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
-      const clockStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-      document.getElementById('liveClockText').textContent = clockStr;
-
-      let stateChanged = false;
-
-      PATTERN_KEYS.forEach(patternKey => {
-        const list = patternsData[patternKey] || [];
-        if (!alarmEnabled[patternKey]) {
-          for (const [k, item] of activeAlarms.entries()) {
-            if (item.patternKey === patternKey) {
-              activeAlarms.delete(k);
-              stateChanged = true;
-            }
-          }
-          return;
-        }
-
-        list.forEach(ev => {
-          const endM = timeStrToMinutes(ev.end);
-          const alarmKey = buildAlarmKey(patternKey, ev);
-          if (nowMin >= endM && nowMin <= endM + 1 && !dismissedAlarmKeys.has(alarmKey) && !activeAlarms.has(alarmKey)) {
-            const nextEvent = findNextSchedule(patternKey, ev);
-            const alarmObj = {
-              patternKey,
-              eventId: ev.id,
-              title: ev.title,
-              start: ev.start,
-              end: ev.end,
-              color: getColorTheme(ev.color).id,
-              nextEvent
-            };
-            activeAlarms.set(alarmKey, alarmObj);
-            stateChanged = true;
-
-            if (!systemNotifiedKeys.has(alarmKey)) {
-              systemNotifiedKeys.add(alarmKey);
-              sendSystemNotification(alarmObj);
-            }
-          }
-        });
-      });
-
-      if (stateChanged) {
-        renderAlarmBanners();
-        PATTERN_KEYS.forEach(renderTimeline);
-      } else if (nowMin !== lastRenderedMinute) {
-        lastRenderedMinute = nowMin;
-        PATTERN_KEYS.forEach(renderTimeline);
-      }
-    }
-
-    function exportAllJson() {
+    function exportSnippetsJson() {
       const payload = {
-        version: 2,
+        version: 1,
         exportedAt: new Date().toISOString(),
-        patternNames,
-        patterns: patternsData,
         snippets
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const now = new Date();
-      const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
       a.href = url;
-      a.download = `abc_schedule_${stamp}.json`;
+      a.download = `snippets_${formatDateKey(new Date()).replace(/-/g, '')}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('定型句とA/B/Cパターンをエクスポートしました');
+      showToast('定型句をエクスポートしました');
     }
 
-    function importFromFile(file) {
+    function importSnippetsFromFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
           const parsed = JSON.parse(String(e.target.result || ''));
-          const rawSnippets = Array.isArray(parsed)
-            ? parsed
-            : (Array.isArray(parsed.snippets) ? parsed.snippets : []);
+          const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.snippets) ? parsed.snippets : null);
+          if (!rawList) {
+            showToast('定型句データが見つかりませんでした');
+            return;
+          }
 
-          let addedSnippets = 0;
-          rawSnippets.forEach(item => {
+          let addedCount = 0;
+          rawList.forEach(item => {
             if (!item || typeof item !== 'object') return;
             const group = String(item.group || '未分類').trim() || '未分類';
             const label = String(item.label || '').trim();
             const text = String(item.text || '').trim();
             if (!label || !text) return;
+
             const color = getColorTheme(item.color).id;
             const id = String(item.id || (Date.now().toString() + Math.random().toString(36).slice(2, 6)));
+
             const duplicate = snippets.some(s =>
               s.id === id ||
               ((s.group || '未分類') === group && s.label === label && s.text === text)
             );
             if (!duplicate) {
               snippets.push({ id, group, label, text, color });
-              addedSnippets += 1;
+              addedCount += 1;
             }
           });
 
-          let loadedPatterns = false;
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.patterns) {
-            PATTERN_KEYS.forEach(key => {
-              if (Array.isArray(parsed.patterns[key])) {
-                patternsData[key] = parsed.patterns[key];
-                loadedPatterns = true;
-              }
-              if (parsed.patternNames && typeof parsed.patternNames === 'object' && parsed.patternNames[key] !== undefined) {
-                patternNames[key] = String(parsed.patternNames[key]);
-              }
-            });
-          }
-
           saveState();
-          syncPatternStateUI();
           renderSnippets();
-          PATTERN_KEYS.forEach(renderTimeline);
-          checkScheduleAlarms();
-
-          if (loadedPatterns && addedSnippets > 0) {
-            showToast(`A/B/Cパターンと定型句（${addedSnippets}件）をインポートしました`);
-          } else if (loadedPatterns) {
-            showToast('A/B/Cパターンをインポートしました');
-          } else if (addedSnippets > 0) {
-            showToast(`${addedSnippets}件の定型句をインポートしました`);
-          } else {
-            showToast('追加できる新しいデータはありませんでした');
-          }
+          showToast(addedCount > 0 ? `${addedCount}件の定型句をインポートしました` : '追加できる新しい定型句はありませんでした');
         } catch (err) {
           showToast('JSONファイルの読み込みに失敗しました');
         }
@@ -2243,10 +2391,547 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    function addEventRecord(patternKey, { start, end, title, note = '', color = null }) {
-      const startM = timeStrToMinutes(start);
-      const endM = timeStrToMinutes(end);
-      if (endM <= startM) {
+    function renderExcludeDayChecklist() {
+      const startKey = document.getElementById('dashStartDate').value;
+      const endKey = document.getElementById('dashEndDate').value;
+      const listEl = document.getElementById('excludeDayChecklist');
+      if (!listEl) return;
+
+      const { keys, tooLong } = enumerateDateKeys(startKey, endKey, 62);
+      listEl.innerHTML = '';
+
+      if (!startKey || !endKey) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; font-size:0.74rem; color:#64748b;">開始日と終了日を指定してください。</div>';
+        return;
+      }
+      if (tooLong) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; font-size:0.74rem; color:#b91c1c;">62日以内の期間を指定してください。</div>';
+        return;
+      }
+      if (!keys.length) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; font-size:0.74rem; color:#b91c1c;">終了日は開始日以降にしてください。</div>';
+        return;
+      }
+
+      const skipWeekendHoliday = document.getElementById('excludeWeekendHoliday').checked;
+
+      keys.forEach(k => {
+        const wd = getWeekdayJp(k);
+        const holName = getJapaneseHolidayName(k);
+        const offFlag = isWeekendOrHoliday(k);
+        const autoExcluded = skipWeekendHoliday && offFlag;
+        const manualExcluded = manuallyExcludedDates.has(k);
+        const isChecked = !autoExcluded && !manualExcluded;
+
+        const label = document.createElement('label');
+        label.className = `day-check-item ${offFlag ? 'off-day' : ''} ${manualExcluded ? 'excluded-manual' : ''}`;
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isChecked;
+        cb.disabled = autoExcluded;
+        cb.onchange = () => {
+          if (cb.checked) {
+            manuallyExcludedDates.delete(k);
+          } else {
+            manuallyExcludedDates.add(k);
+          }
+          renderExcludeDayChecklist();
+          updateDashboardRangeSummary();
+        };
+
+        const shortDate = k.slice(5).replace('-', '/');
+        const tagText = holName ? `${wd}・${holName}` : wd;
+        const span = document.createElement('span');
+        span.textContent = `${shortDate} (${tagText})${autoExcluded ? ' [除外]' : ''}`;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        listEl.appendChild(label);
+      });
+    }
+
+    function updateDashboardRangeSummary() {
+      const startKey = document.getElementById('dashStartDate').value;
+      const endKey = document.getElementById('dashEndDate').value;
+      const box = document.getElementById('dashboardRangeSummary');
+      if (!box) return;
+
+      const { keys: allKeys, tooLong } = enumerateDateKeys(startKey, endKey, 62);
+      if (!startKey || !endKey) {
+        box.textContent = '開始日と終了日を指定してください。';
+        return;
+      }
+      if (tooLong) {
+        box.textContent = '期間が長すぎます（最大62日以内で指定してください）。';
+        return;
+      }
+      if (!allKeys.length) {
+        box.textContent = '終了日は開始日以降の日付を指定してください。';
+        return;
+      }
+
+      const { keys } = getSelectedDashboardDateKeys(startKey, endKey);
+
+      let totalEvents = 0;
+      let totalMinutes = 0;
+      keys.forEach(k => {
+        const list = eventsByDate[k] || [];
+        totalEvents += list.length;
+        list.forEach(ev => {
+          const sM = timeStrToMinutes(ev.start);
+          const eM = Math.max(sM + STEP_MINUTES, timeStrToMinutes(ev.end));
+          totalMinutes += (eM - sM);
+        });
+      });
+
+      const hours = (totalMinutes / 60).toFixed(1).replace(/\.0$/, '');
+      box.innerHTML = `
+        <div><strong>対象期間：</strong>${escapeHTML(formatDateJp(startKey))} 〜 ${escapeHTML(formatDateJp(endKey))}（全${allKeys.length}日中 <strong>${keys.length}日間</strong>を表示）</div>
+        <div><strong>集計予定：</strong>${totalEvents}件 ／ 合計 ${hours}時間（${totalMinutes}分）</div>
+      `;
+    }
+
+    function openDashboardModal() {
+      const startD = new Date(`${currentDateStr}T00:00:00`);
+      const endD = new Date(startD);
+      endD.setDate(endD.getDate() + 6);
+
+      manuallyExcludedDates.clear();
+      document.getElementById('excludeWeekendHoliday').checked = false;
+      document.getElementById('dashStartDate').value = currentDateStr;
+      document.getElementById('dashEndDate').value = formatDateKey(endD);
+      document.getElementById('dashTitleInput').value = `${formatDateJp(currentDateStr)}〜 週間スケジュールダッシュボード`;
+      renderExcludeDayChecklist();
+      updateDashboardRangeSummary();
+      document.getElementById('dashboardModal').classList.add('show');
+    }
+
+    // 期間ダッシュボード内の日報プレビュー用：その日の予定のみ出力
+    function formatDayOnlyReportText(dateKey, dayEvents, author) {
+      const fmtLine = e => `・${e.start}〜${e.end} ${e.title}${e.note ? `（${e.note}）` : ''}`;
+      return [
+        `【日報】${formatDateJp(dateKey)}（${getWeekdayJp(dateKey)}）${author ? ` / ${author}` : ''}`,
+        '',
+        '■ その日のスケジュール・業務実績（9:00〜19:00）',
+        dayEvents.length ? dayEvents.map(fmtLine).join('\n') : '（スケジュール未登録）'
+      ].join('\n');
+    }
+
+    function buildDashboardHtml(startKey, endKey, titleText) {
+      const author = document.getElementById('authorName').value.trim();
+      const { keys, tooLong } = getSelectedDashboardDateKeys(startKey, endKey);
+      if (tooLong || !keys.length) return null;
+
+      let totalEvents = 0;
+      let totalMinutes = 0;
+      const daySummaries = keys.map(k => {
+        const list = [...(eventsByDate[k] || [])].sort((a, b) => a.start.localeCompare(b.start));
+        let dayMin = 0;
+        list.forEach(ev => {
+          const sM = timeStrToMinutes(ev.start);
+          const eM = Math.max(sM + STEP_MINUTES, timeStrToMinutes(ev.end));
+          dayMin += (eM - sM);
+        });
+        totalEvents += list.length;
+        totalMinutes += dayMin;
+        return {
+          key: k,
+          events: list,
+          minutes: dayMin,
+          reportText: formatDayOnlyReportText(k, list, author)
+        };
+      });
+
+      const payloadJson = JSON.stringify(
+        daySummaries.map(({ key, events, minutes, reportText }) => ({
+          dateJp: formatDateJp(key),
+          weekday: getWeekdayJp(key),
+          count: events.length,
+          hours: (minutes / 60).toFixed(1).replace(/\.0$/, ''),
+          reportText,
+          events: events.map(ev => {
+            const theme = getColorTheme(ev.color);
+            const dur = Math.max(STEP_MINUTES, timeStrToMinutes(ev.end) - timeStrToMinutes(ev.start));
+            return {
+              start: ev.start,
+              end: ev.end,
+              startM: timeStrToMinutes(ev.start),
+              endM: timeStrToMinutes(ev.end),
+              duration: dur,
+              title: ev.title || '',
+              note: ev.note || '',
+              border: theme.border,
+              bg: theme.bg,
+              text: theme.text
+            };
+          })
+        }))
+      ).replace(/</g, '\\u003c');
+
+      const totalHours = (totalMinutes / 60).toFixed(1).replace(/\.0$/, '');
+      const cleanTitle = (titleText || '').trim() || '横並びスケジュールダッシュボード';
+      const closeScriptTag = '</' + 'script>';
+
+      return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHTML(cleanTitle)}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; }
+    html, body { height: 100dvh; overflow: hidden; background: #f1f5f9; color: #0f172a; }
+    .dash-app { height: 100dvh; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .dash-header { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .dash-title { font-size: 1rem; font-weight: 800; line-height: 1.25; }
+    .dash-sub { font-size: 0.74rem; color: #475569; margin-top: 2px; }
+    .kpi-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .kpi-pill { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 10px; font-size: 0.74rem; font-weight: 700; }
+    .mode-btn { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; border-radius: 7px; padding: 6px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .mode-btn:hover { background: #dbeafe; }
+    .mode-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .print-btn { background: #0f766e; color: #fff; border: none; border-radius: 7px; padding: 6px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .print-btn:hover { background: #115e59; }
+    .board-scroll { flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; position: relative; }
+    .board-grid { display: inline-flex; align-items: stretch; gap: 8px; height: 100%; min-width: 100%; }
+    .axis-col { width: 52px; flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 34px; display: flex; flex-direction: column; overflow: hidden; }
+    .axis-slot { flex: 1; min-height: 0; font-size: 0.64rem; font-weight: 700; color: #64748b; display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; border-bottom: 1px solid #f1f5f9; }
+    .axis-slot.hour { color: #0f172a; border-top: 1px solid #cbd5e1; }
+    .axis-slot:first-child { border-top: none; }
+    .axis-slot:last-child { border-bottom: none; }
+    .day-col { width: 210px; flex-shrink: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+    .day-head { width: 100%; border: none; padding: 6px 8px; height: 34px; flex-shrink: 0; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 4px; cursor: pointer; text-align: left; }
+    .day-head:hover { background: #eff6ff; }
+    .day-date { font-size: 0.74rem; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wd { color: #475569; font-weight: 700; }
+    .day-meta { font-size: 0.66rem; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 1px 6px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .day-canvas { position: relative; flex: 1; min-height: 0; }
+    .day-grid { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .grid-slot { flex: 1; min-height: 0; border-bottom: 1px solid #f1f5f9; }
+    .grid-slot.hour { border-top: 1px solid #cbd5e1; }
+    .grid-slot:first-child { border-top: none; }
+    .grid-slot:last-child { border-bottom: none; }
+    .day-events { position: absolute; inset: 0; }
+    .ev-card { position: absolute; left: 3px; right: 3px; border: 1px solid #2563eb; border-left-width: 4px; border-radius: 4px; padding: 1px 5px; overflow: hidden; font-size: 0.65rem; line-height: 1.15; display: flex; flex-direction: column; justify-content: center; }
+    .ev-time { font-size: 0.6rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sheet-trigger-btn { width: 100%; border: none; border-top: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; padding: 5px 8px; height: 26px; flex-shrink: 0; font-size: 0.68rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .sheet-trigger-btn:hover { background: #e2e8f0; }
+
+    /* 日報プレビュー表示モード */
+    .report-board-view { flex: 1; min-height: 0; overflow-y: auto; display: none; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+    .report-board-view.active { display: flex; }
+    .report-toolbar { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .report-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+    .report-day-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .report-day-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .report-day-title { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
+    .copy-mini-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
+    .copy-mini-btn:hover { background: #e2e8f0; }
+    .report-day-text { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 0.78rem; line-height: 1.55; white-space: pre-wrap; color: #0f172a; }
+
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 900; }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .bottom-sheet { position: fixed; bottom: 10px; left: 0; width: 210px; max-height: 62dvh; background: #ffffff; border: 1.5px solid #0f766e; border-radius: 12px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24); transform: translateY(calc(100% + 16px)); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); display: flex; flex-direction: column; overflow: hidden; z-index: 910; }
+    .sheet-backdrop.open .bottom-sheet { transform: translateY(0); }
+    .sheet-handle-wrap { padding: 5px 0 1px; display: flex; justify-content: center; flex-shrink: 0; }
+    .sheet-handle { width: 32px; height: 3px; border-radius: 999px; background: #cbd5e1; }
+    .sheet-header { padding: 4px 10px 8px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sheet-title-group { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .sheet-title { font-size: 0.78rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sheet-badge { font-size: 0.66rem; font-weight: 700; background: #ccfbf1; color: #0f766e; padding: 1px 7px; border-radius: 999px; align-self: flex-start; }
+    .sheet-close-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 3px 7px; font-size: 0.7rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .sheet-close-btn:hover { background: #f1f5f9; }
+    .sheet-body { padding: 8px 10px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sheet-ev-item { border: 1px solid #e2e8f0; border-left-width: 4px; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+    .sheet-ev-time { font-size: 0.68rem; font-weight: 800; }
+    .sheet-ev-title { font-size: 0.76rem; font-weight: 700; color: #0f172a; word-break: break-word; }
+    .sheet-ev-note { font-size: 0.68rem; color: #475569; word-break: break-word; }
+    .sheet-empty { text-align: center; color: #64748b; padding: 16px 6px; font-size: 0.74rem; }
+
+    @media print {
+      html, body { height: auto; overflow: visible; background: #fff; }
+      .dash-app { height: auto; overflow: visible; padding: 0; }
+      .mode-btn, .print-btn, .sheet-trigger-btn, .sheet-backdrop, .copy-mini-btn { display: none; }
+      .board-scroll { overflow: visible; }
+      .board-grid { flex-wrap: wrap; display: flex; }
+      .axis-col, .day-col { height: auto; }
+      .day-canvas { height: 480px; }
+      .report-board-view { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dash-app">
+    <header class="dash-header">
+      <div>
+        <div class="dash-title">${escapeHTML(cleanTitle)}</div>
+        <div class="dash-sub">期間：${escapeHTML(formatDateJp(startKey))} 〜 ${escapeHTML(formatDateJp(endKey))}（${keys.length}日間）${author ? ` ／ 担当者：${escapeHTML(author)}` : ''}</div>
+      </div>
+      <div class="kpi-row">
+        <span class="kpi-pill">${keys.length}日間</span>
+        <span class="kpi-pill">予定 ${totalEvents}件</span>
+        <span class="kpi-pill">合計 ${totalHours}時間</span>
+        <button type="button" class="mode-btn active" id="viewTimelineBtn" onclick="setDashViewMode('timeline')">📅 タイムライン</button>
+        <button type="button" class="mode-btn" id="viewReportBtn" onclick="setDashViewMode('report')">📝 日報プレビュー</button>
+        <button type="button" class="print-btn" onclick="window.print()">🖨 印刷 / PDF保存</button>
+      </div>
+    </header>
+
+    <div class="board-scroll" id="boardScroll">
+      <div class="board-grid" id="boardGrid"></div>
+    </div>
+
+    <section class="report-board-view" id="reportBoardView" aria-label="期間 日報プレビュー">
+      <div class="report-toolbar">
+        <span style="font-size:0.78rem; font-weight:800; color:#0f172a;">期間内の自動生成日報プレビュー・その日の予定のみ（${keys.length}日分）</span>
+        <button type="button" class="mode-btn" onclick="copyAllReports()">📋 全日程の日報をコピー</button>
+      </div>
+      <div class="report-cards-grid" id="reportCardsGrid"></div>
+    </section>
+  </div>
+
+  <div class="sheet-backdrop" id="daySheetBackdrop" onclick="handleBackdropClick(event)">
+    <div class="bottom-sheet" id="dayBottomSheet" role="dialog" aria-modal="true" aria-labelledby="daySheetTitle">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div class="sheet-title-group">
+          <div class="sheet-title" id="daySheetTitle"></div>
+          <span class="sheet-badge" id="daySheetBadge"></span>
+        </div>
+        <button type="button" class="sheet-close-btn" onclick="closeDaySheet()">✕</button>
+      </div>
+      <div class="sheet-body" id="daySheetBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const DAY_SHEETS = ${payloadJson};
+    const START_MIN = 9 * 60;
+    const END_MIN = 19 * 60;
+    const TOTAL_MIN = END_MIN - START_MIN;
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>'"]/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[c] || c));
+    }
+
+    function fmtMin(m) {
+      return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    }
+
+    function setDashViewMode(mode) {
+      const isReport = mode === 'report';
+      document.getElementById('viewTimelineBtn').classList.toggle('active', !isReport);
+      document.getElementById('viewReportBtn').classList.toggle('active', isReport);
+      document.getElementById('boardScroll').style.display = isReport ? 'none' : 'block';
+      document.getElementById('reportBoardView').classList.toggle('active', isReport);
+      if (isReport) {
+        closeDaySheet();
+        renderReportCards();
+      }
+    }
+
+    function renderReportCards() {
+      const grid = document.getElementById('reportCardsGrid');
+      if (!grid) return;
+      grid.innerHTML = DAY_SHEETS.map((day, idx) => (
+        '<article class="report-day-card">' +
+          '<div class="report-day-head">' +
+            '<span class="report-day-title">' + esc(day.dateJp) + '（' + esc(day.weekday) + '）</span>' +
+            '<button type="button" class="copy-mini-btn" onclick="copySingleReport(' + idx + ')">📋 コピー</button>' +
+          '</div>' +
+          '<div class="report-day-text">' + esc(day.reportText) + '</div>' +
+        '</article>'
+      )).join('');
+    }
+
+    function copyTextToClip(text, doneMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert(doneMsg)).catch(() => {
+          prompt('コピーしてください：', text);
+        });
+      } else {
+        prompt('コピーしてください：', text);
+      }
+    }
+
+    function copySingleReport(idx) {
+      const day = DAY_SHEETS[idx];
+      if (!day) return;
+      copyTextToClip(day.reportText, day.dateJp + ' の日報をコピーしました。');
+    }
+
+    function copyAllReports() {
+      const joined = DAY_SHEETS.map(d => d.reportText).join('\\n\\n====================================\\n\\n');
+      copyTextToClip(joined, '期間内の全日報をコピーしました。');
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('boardGrid');
+      const axisSlots = [];
+      for (let m = START_MIN; m < END_MIN; m += 30) {
+        axisSlots.push('<div class="axis-slot ' + (m % 60 === 0 ? 'hour' : '') + '">' + fmtMin(m) + '</div>');
+      }
+
+      const dayCols = DAY_SHEETS.map((day, idx) => {
+        const gridSlots = [];
+        for (let m = START_MIN; m < END_MIN; m += 30) {
+          gridSlots.push('<div class="grid-slot ' + (m % 60 === 0 ? 'hour' : '') + '"></div>');
+        }
+
+        const blocks = day.events.map(ev => {
+          const sM = Math.max(START_MIN, Number(ev.startM || START_MIN));
+          const eM = Math.min(END_MIN, Math.max(sM + 10, Number(ev.endM || (sM + 10))));
+          const topPct = ((sM - START_MIN) / TOTAL_MIN) * 100;
+          const heightPct = Math.max(2.5, ((eM - sM) / TOTAL_MIN) * 100);
+          return (
+            '<div class="ev-card" style="top:' + topPct.toFixed(2) + '%; height:' + heightPct.toFixed(2) + '%; background:' + esc(ev.bg) + '; border-color:' + esc(ev.border) + '; color:#0f172a;">' +
+              '<div class="ev-time" style="color:' + esc(ev.text) + ';">' + esc(ev.start) + '〜' + esc(ev.end) + '</div>' +
+              '<div class="ev-title">' + esc(ev.title) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div class="day-col" data-day-index="' + idx + '">' +
+            '<button type="button" class="day-head" onclick="openDaySheet(' + idx + ')" title="この日の予定ボトムシートを表示">' +
+              '<span class="day-date">' + esc(day.dateJp) + ' <span class="wd">(' + esc(day.weekday) + ')</span></span>' +
+              '<span class="day-meta">' + esc(day.count) + '件/' + esc(day.hours) + 'h</span>' +
+            '</button>' +
+            '<div class="day-canvas">' +
+              '<div class="day-grid">' + gridSlots.join('') + '</div>' +
+              '<div class="day-events">' + blocks + '</div>' +
+            '</div>' +
+            '<button type="button" class="sheet-trigger-btn" onclick="openDaySheet(' + idx + ')">' +
+              '<span>予定一覧（' + esc(day.count) + '件）</span>' +
+              '<span>▲</span>' +
+            '</button>' +
+          '</div>'
+        );
+      }).join('');
+
+      grid.innerHTML = '<div class="axis-col">' + axisSlots.join('') + '</div>' + dayCols;
+    }
+
+    let activeSheetIndex = null;
+
+    function positionSheetToDay(index) {
+      const sheet = document.getElementById('dayBottomSheet');
+      const col = document.querySelector('.day-col[data-day-index="' + index + '"]');
+      if (!sheet || !col) return;
+      const rect = col.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const margin = 8;
+      const targetWidth = Math.min(rect.width, vw - margin * 2);
+      let left = rect.left;
+      if (left + targetWidth > vw - margin) {
+        left = vw - margin - targetWidth;
+      }
+      if (left < margin) {
+        left = margin;
+      }
+      sheet.style.left = Math.round(left) + 'px';
+      sheet.style.width = Math.round(targetWidth) + 'px';
+    }
+
+    function openDaySheet(index) {
+      const day = DAY_SHEETS[index];
+      if (!day) return;
+      activeSheetIndex = index;
+      document.getElementById('daySheetTitle').textContent = day.dateJp + '（' + day.weekday + '）';
+      document.getElementById('daySheetBadge').textContent = day.count + '件 / ' + day.hours + 'h';
+
+      const body = document.getElementById('daySheetBody');
+      if (!day.events.length) {
+        body.innerHTML = '<div class="sheet-empty">予定はありません。</div>';
+      } else {
+        body.innerHTML = day.events.map(ev =>
+          '<div class="sheet-ev-item" style="border-left-color:' + esc(ev.border) + '; background:' + esc(ev.bg) + ';">' +
+            '<div class="sheet-ev-time" style="color:' + esc(ev.text) + ';">' + esc(ev.start) + '〜' + esc(ev.end) + '（' + esc(ev.duration) + '分）</div>' +
+            '<div class="sheet-ev-title">' + esc(ev.title) + '</div>' +
+            (ev.note ? '<div class="sheet-ev-note">' + esc(ev.note) + '</div>' : '') +
+          '</div>'
+        ).join('');
+      }
+      positionSheetToDay(index);
+      document.getElementById('daySheetBackdrop').classList.add('open');
+    }
+
+    function closeDaySheet() {
+      activeSheetIndex = null;
+      document.getElementById('daySheetBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'daySheetBackdrop') closeDaySheet();
+    }
+
+    window.addEventListener('resize', () => {
+      if (activeSheetIndex !== null) positionSheetToDay(activeSheetIndex);
+    });
+
+    document.getElementById('boardScroll').addEventListener('scroll', () => {
+      if (activeSheetIndex !== null) positionSheetToDay(activeSheetIndex);
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDaySheet();
+    });
+
+    renderBoard();
+  ${closeScriptTag}
+</body>
+</html>`;
+    }
+
+    function generateDashboard(mode = 'download') {
+      const startKey = document.getElementById('dashStartDate').value;
+      const endKey = document.getElementById('dashEndDate').value;
+      const titleText = document.getElementById('dashTitleInput').value;
+      const { keys, tooLong } = getSelectedDashboardDateKeys(startKey, endKey);
+
+      if (!startKey || !endKey) {
+        showToast('開始日と終了日を指定してください');
+        return;
+      }
+      if (tooLong) {
+        showToast('指定できる期間は最大62日までです');
+        return;
+      }
+      if (!keys.length) {
+        showToast('表示対象の日付が1日も選択されていません');
+        return;
+      }
+
+      const html = buildDashboardHtml(startKey, endKey, titleText);
+      if (!html) return;
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      if (mode === 'preview') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast('別タブでダッシュボードを開きました');
+      } else {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `schedule_dashboard_${startKey.replace(/-/g, '')}_${endKey.replace(/-/g, '')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('ダッシュボードHTMLをダウンロードしました');
+      }
+      closeAllModals();
+    }
+
+    function addEventRecord({ track = 'day', start, end, title, note = '', color = null }) {
+      const targetTrack = TRACK_KEYS.includes(track) ? track : 'day';
+      if (timeStrToMinutes(end) <= timeStrToMinutes(start)) {
         showToast('終了時刻は開始時刻より後にしてください');
         return false;
       }
@@ -2254,11 +2939,9 @@
         showToast('内容を入力してください');
         return false;
       }
-      const ranges = getBookedRanges(patternKey, null);
-      const overlapped = hasRangeOverlap(startM, endM, ranges);
       const theme = getColorTheme(color);
-      if (!patternsData[patternKey]) patternsData[patternKey] = [];
-      patternsData[patternKey].push({
+      const list = [...getTrackEvents(targetTrack)];
+      list.push({
         id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
         start,
         end,
@@ -2266,12 +2949,12 @@
         note: note.trim(),
         color: theme.id
       });
+      setTrackEvents(targetTrack, list);
       saveState();
-      renderTimeline(patternKey);
+      renderTimeline();
+      renderReportPreview();
+      refreshAllTimeSelectDisabledStates(true);
       checkScheduleAlarms();
-      if (overlapped) {
-        showToast('※他の予定と時間帯が重なっています');
-      }
       return true;
     }
 
@@ -2281,7 +2964,6 @@
       const previewEl = document.getElementById('applySnippetPreview');
       const labelEl = document.getElementById('applySnippetLabel');
       const textEl = document.getElementById('applySnippetText');
-      const patternSel = document.getElementById('applySnippetPattern');
 
       previewEl.style.borderColor = theme.border;
       previewEl.style.backgroundColor = theme.bg;
@@ -2289,37 +2971,40 @@
       labelEl.textContent = `【${snippet.group || '未分類'}】${snippet.label}`;
       textEl.textContent = snippet.text;
 
-      patternSel.value = activePattern;
-      syncSnippetTimeToPattern(activePattern);
+      const targetSel = document.getElementById('applySnippetTarget');
+      targetSel.value = document.getElementById('quickTarget')?.value || 'day';
 
-      document.getElementById('applySnippetTimeModal').classList.add('show');
-      document.getElementById('applySnippetStart').focus();
-    }
-
-    function syncSnippetTimeToPattern(patternKey) {
       const startSel = document.getElementById('applySnippetStart');
       const endSel = document.getElementById('applySnippetEnd');
-      const safeKey = PATTERN_KEYS.includes(patternKey) ? patternKey : 'A';
+      const ranges = getBookedRanges(targetSel.value, null);
 
-      let sMin = clampToDayMinutes(timeStrToMinutes(document.getElementById(`start${safeKey}`).value));
-      let eMin = clampToDayMinutes(timeStrToMinutes(document.getElementById(`end${safeKey}`).value));
+      let sMin = timeStrToMinutes(document.getElementById('quickStart').value);
+      let eMin = timeStrToMinutes(document.getElementById('quickEnd').value);
 
-      if (sMin >= DAY_END_MIN) {
-        sMin = DAY_END_MIN - STEP_MINUTES;
-      }
-      if (eMin <= sMin) {
+      if (isStartTimeBooked(sMin, ranges)) {
+        const free = findFirstAvailableSlot(ranges);
+        if (free) {
+          sMin = free.start;
+          eMin = Math.min(DAY_END_MIN, free.start + 30);
+        }
+      } else if (eMin <= sMin) {
         eMin = Math.min(DAY_END_MIN, sMin + 30);
       }
 
+      sMin = Math.max(DAY_START_MIN, Math.min(sMin, DAY_END_MIN - STEP_MINUTES));
+      eMin = Math.max(sMin + STEP_MINUTES, Math.min(eMin, DAY_END_MIN));
+
       startSel.value = minutesToTimeStr(sMin);
       endSel.value = minutesToTimeStr(eMin);
+      applyDisabledToPair(targetSel.value, 'applySnippetStart', 'applySnippetEnd', null, false);
+
+      document.getElementById('applySnippetTimeModal').classList.add('show');
+      startSel.focus();
     }
 
     function closeAllModals() {
       pendingSnippet = null;
-      pendingDragClone = null;
       editingEventId = null;
-      editingPatternKey = null;
       document.querySelectorAll('.modal-overlay.show').forEach(modal => {
         modal.classList.remove('show');
       });
@@ -2368,6 +3053,7 @@
       list.innerHTML = '';
 
       const groups = getExistingGroups();
+
       if (selectedIndex !== 'ALL' && !groups.includes(selectedIndex)) {
         selectedIndex = 'ALL';
       }
@@ -2454,36 +3140,37 @@
       });
     }
 
-    function updatePatternMeta(patternKey) {
-      const list = patternsData[patternKey] || [];
-      let totalMin = 0;
-      list.forEach(ev => {
-        const sM = timeStrToMinutes(ev.start);
-        const eM = Math.max(sM + STEP_MINUTES, timeStrToMinutes(ev.end));
-        totalMin += (eM - sM);
-      });
-      const hours = (totalMin / 60).toFixed(1).replace(/\.0$/, '');
-      const metaEl = document.getElementById(`meta${patternKey}`);
-      metaEl.textContent = `${list.length}件 / ${hours}h`;
-    }
+    function buildSingleTrackColumn(track) {
+      const meta = TRACK_META[track];
+      const hasAlarmFeature = Boolean(meta.hasAlarm);
+      const trackAlarmOn = hasAlarmFeature && isTrackAlarmEnabled(track);
 
-    function renderTimeline(patternKey) {
-      const scroll = document.getElementById(`timeline${patternKey}`);
-      const prevScrollTop = scroll.scrollTop;
-      scroll.innerHTML = '';
-      updatePatternMeta(patternKey);
+      const col = document.createElement('div');
+      col.className = `timebar-col ${hasAlarmFeature && !trackAlarmOn ? 'pattern-alarm-off' : ''}`;
 
-      const isAlarmOn = Boolean(alarmEnabled[patternKey]);
+      const head = document.createElement('div');
+      head.className = `timebar-col-head ${meta.headClass}`;
+
+      let badgeHtml = '';
+      if (!hasAlarmFeature) {
+        badgeHtml = `<span class="col-badge no-alarm">アラームなし</span>`;
+      } else if (trackAlarmOn) {
+        badgeHtml = `<span class="col-badge alarm-on">🔔 アラームON</span>`;
+      } else {
+        badgeHtml = `<span class="col-badge alarm-off">🔕 アラームOFF</span>`;
+      }
+
+      head.innerHTML = `<span>${escapeHTML(meta.label)}</span>${badgeHtml}`;
+      col.appendChild(head);
+
+      const body = document.createElement('div');
+      body.className = 'col-body';
+
       const inner = document.createElement('div');
       inner.className = 'timeline-inner';
 
-      const dropGuide = document.createElement('div');
-      dropGuide.className = 'drop-time-guide';
-      dropGuide.id = `dropGuide${patternKey}`;
-      inner.appendChild(dropGuide);
-
       const nowMin = getNowMinutes();
-      const list = [...(patternsData[patternKey] || [])].sort((a, b) => a.start.localeCompare(b.start));
+      const trackEvents = [...getTrackEvents(track)].sort((a, b) => a.start.localeCompare(b.start));
       const slots = getHalfHourSlots();
 
       slots.forEach(slotMin => {
@@ -2498,7 +3185,7 @@
         const area = document.createElement('div');
         area.className = 'slot-area';
 
-        const slotEvs = list.filter(ev => {
+        const slotEvs = trackEvents.filter(ev => {
           const sM = timeStrToMinutes(ev.start);
           return sM >= slotMin && sM < slotMin + 30;
         });
@@ -2513,8 +3200,8 @@
           const theme = getColorTheme(ev.color);
           const singleLineNote = String(ev.note || '').replace(/\r?\n/g, ' ').trim();
 
-          const alarming = isAlarmOn && isEventAlarming(patternKey, ev.id);
-          const finished = isAlarmOn && !alarming && (nowMin >= endM);
+          const alarming = trackAlarmOn && isEventAlarming(track, ev.id);
+          const finished = trackAlarmOn && !alarming && (nowMin >= endM);
 
           const block = document.createElement('div');
           block.className = `event-block ${alarming ? 'is-alarming' : ''} ${finished ? 'is-finished' : ''}`;
@@ -2522,36 +3209,12 @@
           block.style.height = `${blockHeight}px`;
           block.style.borderColor = alarming ? '#dc2626' : theme.border;
           block.style.backgroundColor = theme.bg;
-          block.draggable = true;
-          block.title = 'ドラッグして同じパターン内または別パターンへ複製 / クリックで編集';
-
-          block.addEventListener('dragstart', e => {
-            e.stopPropagation();
-            draggedEventInfo = {
-              sourcePatternKey: patternKey,
-              eventId: ev.id,
-              durationMin
-            };
-            block.classList.add('dragging-source');
-            if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'copy';
-              e.dataTransfer.setData('text/plain', ev.id);
-            }
-          });
-
-          block.addEventListener('dragend', () => {
-            draggedEventInfo = null;
-            hideAllDropGuides();
-            block.classList.remove('dragging-source');
-          });
-
           block.onclick = e => {
             e.stopPropagation();
-            setActivePattern(patternKey);
             if (alarming) {
-              clearAlarmsForEvent(patternKey, ev.id);
+              clearAlarmsForEvent(track, ev.id);
             }
-            openEditEventModal(patternKey, ev.id);
+            openEditEventModal(track, ev.id);
           };
 
           let statusBadgeHtml = '';
@@ -2570,15 +3233,18 @@
               </div>
               ${singleLineNote ? `<span class="event-note">${escapeHTML(singleLineNote)}</span>` : ''}
             </div>
-            <button type="button" class="event-del-btn" title="削除">×</button>
+            <button class="event-del-btn" title="削除">×</button>
           `;
 
           block.querySelector('.event-del-btn').onclick = e => {
             e.stopPropagation();
-            clearAlarmsForEvent(patternKey, ev.id);
-            patternsData[patternKey] = (patternsData[patternKey] || []).filter(item => item.id !== ev.id);
+            clearAlarmsForEvent(track, ev.id);
+            const updated = getTrackEvents(track).filter(item => item.id !== ev.id);
+            setTrackEvents(track, updated);
             saveState();
-            renderTimeline(patternKey);
+            renderTimeline();
+            renderReportPreview();
+            refreshAllTimeSelectDisabledStates(true);
           };
 
           area.appendChild(block);
@@ -2589,138 +3255,151 @@
         inner.appendChild(row);
       });
 
-      // 最終終端線（18:00）
       const endRow = document.createElement('div');
       endRow.className = 'slot-row end-cap-row';
       const endLabel = document.createElement('div');
       endLabel.className = 'slot-label';
-      endLabel.textContent = minutesToTimeStr(DAY_END_MIN);
+      endLabel.textContent = '19:00';
       endRow.appendChild(endLabel);
       inner.appendChild(endRow);
 
-      if (isAlarmOn && nowMin >= DAY_START_MIN && nowMin <= DAY_END_MIN) {
+      if (trackAlarmOn && nowMin >= DAY_START_MIN && nowMin <= DAY_END_MIN) {
         const nowTopPx = Math.round(((nowMin - DAY_START_MIN) / 30) * SLOT_HEIGHT_PX);
         const nowLine = document.createElement('div');
         nowLine.className = 'now-line';
         nowLine.style.top = `${nowTopPx}px`;
-        nowLine.title = `現在時刻 ${minutesToTimeStr(nowMin)}`;
+        nowLine.title = `${meta.label} 現在時刻 ${minutesToTimeStr(nowMin)}`;
         inner.appendChild(nowLine);
       }
 
-      scroll.appendChild(inner);
-      scroll.scrollTop = prevScrollTop;
+      body.appendChild(inner);
+      col.appendChild(body);
+      return col;
     }
 
-    function openEditEventModal(patternKey, id) {
-      const ev = (patternsData[patternKey] || []).find(item => item.id === id);
-      if (!ev) return;
-      editingPatternKey = patternKey;
-      editingEventId = id;
-      editingEventColor = getColorTheme(ev.color).id;
+    function renderTimeline() {
+      const wrap = document.getElementById('columnsScrollWrap');
+      const prevScrollTop = wrap.scrollTop;
+      const prevScrollLeft = wrap.scrollLeft;
+      document.getElementById('calendarHeading').textContent = `${formatDateJp(currentDateStr)}（09:00〜19:00 / その日・A・Bパターン）`;
 
-      document.getElementById('editEventModalTitle').textContent = `${getDisplayPatternName(patternKey)} のスケジュールを編集`;
+      const grid = document.getElementById('threeColsGrid');
+      grid.innerHTML = '';
+      TRACK_KEYS.forEach(track => {
+        grid.appendChild(buildSingleTrackColumn(track));
+      });
+
+      wrap.scrollTop = prevScrollTop;
+      wrap.scrollLeft = prevScrollLeft;
+    }
+
+    function buildReportText() {
+      const author = document.getElementById('authorName').value.trim();
+      const dayEvents = [...getTrackEvents('day')].sort((a, b) => a.start.localeCompare(b.start));
+      const patAEvents = [...getTrackEvents('patternA')].sort((a, b) => a.start.localeCompare(b.start));
+      const patBEvents = [...getTrackEvents('patternB')].sort((a, b) => a.start.localeCompare(b.start));
+
+      const fmtLine = e => `・${e.start}〜${e.end} ${e.title}${e.note ? `（${e.note}）` : ''}`;
+
+      return [
+        `【日報】${formatDateJp(currentDateStr)}${author ? ` / ${author}` : ''}`,
+        '',
+        '■ その日のスケジュール・業務実績（9:00〜19:00）',
+        dayEvents.length ? dayEvents.map(fmtLine).join('\n') : '（スケジュール未登録）',
+        '',
+        '■ Aパターン',
+        patAEvents.length ? patAEvents.map(fmtLine).join('\n') : '（未登録）',
+        '',
+        '■ Bパターン',
+        patBEvents.length ? patBEvents.map(fmtLine).join('\n') : '（未登録）'
+      ].join('\n');
+    }
+
+    function renderReportPreview() {
+      document.getElementById('reportPreview').textContent = buildReportText();
+    }
+
+    function openEditEventModal(track, id) {
+      const ev = getTrackEvents(track).find(item => item.id === id);
+      if (!ev) return;
+      editingEventId = id;
+      editingEventTrack = track;
+      editingEventColor = getColorTheme(ev.color).id;
+      document.getElementById('editTarget').value = track;
       document.getElementById('editStart').value = ev.start;
       document.getElementById('editEnd').value = ev.end;
       document.getElementById('editTitle').value = ev.title || '';
       document.getElementById('editNote').value = ev.note || '';
-
       renderColorPalette('editEventColorPalette', editingEventColor, cId => {
         editingEventColor = cId;
       });
+      applyDisabledToPair(track, 'editStart', 'editEnd', editingEventId, false);
       document.getElementById('editEventModal').classList.add('show');
     }
 
-    function wirePatternControls(patternKey) {
-      const startId = `start${patternKey}`;
-      const endId = `end${patternKey}`;
-      const startEl = document.getElementById(startId);
-      const endEl = document.getElementById(endId);
-      const titleEl = document.getElementById(`title${patternKey}`);
-      const addBtn = document.getElementById(`addBtn${patternKey}`);
-
-      startEl.onchange = () => {
-        const sMin = timeStrToMinutes(startEl.value);
-        if (timeStrToMinutes(endEl.value) <= sMin) {
-          endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
-        }
-      };
-
-      const submit = () => {
-        setActivePattern(patternKey);
-        if (addEventRecord(patternKey, {
-          start: startEl.value,
-          end: endEl.value,
-          title: titleEl.value
-        })) {
-          titleEl.value = '';
-          showToast(`${getDisplayPatternName(patternKey)}（${startEl.value}〜${endEl.value}）に追加しました`);
-        }
-      };
-
-      addBtn.onclick = submit;
-      titleEl.onkeydown = e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          submit();
-        }
-      };
-    }
-
-    function clearPattern(patternKey) {
-      const list = patternsData[patternKey] || [];
-      if (!list.length) {
-        showToast(`${getDisplayPatternName(patternKey)} はすでに空です`);
-        return;
-      }
-      if (!confirm(`${getDisplayPatternName(patternKey)} の予定（${list.length}件）をすべて削除しますか？`)) {
-        return;
-      }
-      list.forEach(ev => clearAlarmsForEvent(patternKey, ev.id));
-      patternsData[patternKey] = [];
-      saveState();
-      renderTimeline(patternKey);
-      showToast(`${getDisplayPatternName(patternKey)} をクリアしました`);
+    function switchDate(newDateStr) {
+      currentDateStr = newDateStr;
+      document.getElementById('targetDate').value = currentDateStr;
+      renderTimeline();
+      renderReportPreview();
+      refreshAllTimeSelectDisabledStates(true);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       populateTimeSelects();
       loadState();
-      syncPatternStateUI();
+      syncAlarmStateUI();
       updateSysNotifyButtonUI();
-      setActivePattern('A');
+      currentDateStr = formatDateKey(new Date());
+      document.getElementById('targetDate').value = currentDateStr;
 
       renderSnippets();
-      PATTERN_KEYS.forEach(key => {
-        renderTimeline(key);
-        wireTimelineDragAndDrop(key);
+      renderTimeline();
+      renderReportPreview();
+      refreshAllTimeSelectDisabledStates(true);
+
+      document.getElementById('toggleReportPopupBtn').onclick = e => {
+        e.stopPropagation();
+        toggleReportPopup();
+      };
+      document.getElementById('closeReportPopupBtn').onclick = e => {
+        e.stopPropagation();
+        setReportPopupOpen(false);
+      };
+      document.getElementById('reportPopup').onclick = e => {
+        e.stopPropagation();
+      };
+      document.addEventListener('click', e => {
+        const popup = document.getElementById('reportPopup');
+        const btn = document.getElementById('toggleReportPopupBtn');
+        if (popup && popup.classList.contains('open') && !popup.contains(e.target) && !btn.contains(e.target)) {
+          setReportPopupOpen(false);
+        }
       });
 
-      PATTERN_KEYS.forEach(key => {
-        document.getElementById(`timeline${key}`).scrollTop = 0;
-        wirePatternControls(key);
+      document.getElementById('alarmToggleABtn').onclick = () => {
+        alarmEnabledA = !alarmEnabledA;
+        saveState();
+        syncAlarmStateUI();
+        renderTimeline();
+        if (alarmEnabledA && 'Notification' in window && Notification.permission === 'default') {
+          requestSystemNotificationPermission(false);
+        }
+        checkScheduleAlarms();
+        showToast(`Aパターンの終了アラームを${alarmEnabledA ? 'ON' : 'OFF'}にしました`);
+      };
 
-        document.getElementById(`labelInput${key}`).oninput = e => {
-          patternNames[key] = e.target.value.trim();
-          saveState();
-          syncPatternStateUI();
-          renderAlarmBanners();
-        };
-
-        document.getElementById(`alarmToggle${key}`).onclick = e => {
-          e.stopPropagation();
-          alarmEnabled[key] = !alarmEnabled[key];
-          saveState();
-          syncPatternStateUI();
-          renderTimeline(key);
-          if (alarmEnabled[key] && 'Notification' in window && Notification.permission === 'default') {
-            requestSystemNotificationPermission(false);
-          }
-          checkScheduleAlarms();
-          showToast(`${getDisplayPatternName(key)} の終了アラームを${alarmEnabled[key] ? 'ON' : 'OFF'}にしました`);
-        };
-
-        document.getElementById(`clearPattern${key}Btn`).onclick = () => clearPattern(key);
-      });
+      document.getElementById('alarmToggleBBtn').onclick = () => {
+        alarmEnabledB = !alarmEnabledB;
+        saveState();
+        syncAlarmStateUI();
+        renderTimeline();
+        if (alarmEnabledB && 'Notification' in window && Notification.permission === 'default') {
+          requestSystemNotificationPermission(false);
+        }
+        checkScheduleAlarms();
+        showToast(`Bパターンの終了アラームを${alarmEnabledB ? 'ON' : 'OFF'}にしました`);
+      };
 
       document.getElementById('sysNotifyBtn').onclick = () => {
         requestSystemNotificationPermission(true);
@@ -2728,48 +3407,58 @@
 
       document.querySelectorAll('.modal-overlay').forEach(overlay => {
         overlay.addEventListener('click', e => {
-          if (e.target === overlay) closeAllModals();
+          if (e.target === overlay) {
+            closeAllModals();
+          }
         });
       });
 
       window.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeAllModals();
+        if (e.key === 'Escape') {
+          if (document.querySelector('.modal-overlay.show')) {
+            closeAllModals();
+          } else {
+            setReportPopupOpen(false);
+          }
+        }
       });
 
-      // ドラッグ＆ドロップ複製 確認モーダル
-      document.getElementById('cancelDragCloneBtn').onclick = closeAllModals;
-      document.getElementById('dragCloneStart').onchange = () => {
-        if (!pendingDragClone) return;
-        const sMin = timeStrToMinutes(document.getElementById('dragCloneStart').value);
-        const endEl = document.getElementById('dragCloneEnd');
-        if (timeStrToMinutes(endEl.value) <= sMin) {
-          endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
-        }
+      document.getElementById('openDashboardModalBtn').onclick = openDashboardModal;
+      document.getElementById('closeDashboardModalBtn').onclick = closeAllModals;
+      document.getElementById('dashStartDate').onchange = () => {
+        renderExcludeDayChecklist();
+        updateDashboardRangeSummary();
       };
-      document.getElementById('execDragCloneBtn').onclick = () => {
-        if (!pendingDragClone) return;
-        const targetKey = pendingDragClone.targetPatternKey;
-        const start = document.getElementById('dragCloneStart').value;
-        const end = document.getElementById('dragCloneEnd').value;
-        const ev = pendingDragClone.event;
-
-        if (addEventRecord(targetKey, {
-          start,
-          end,
-          title: ev.title,
-          note: ev.note || '',
-          color: ev.color
-        })) {
-          setActivePattern(targetKey);
-          closeAllModals();
-          showToast(`${getDisplayPatternName(targetKey)}（${start}〜${end}）に複製しました`);
-        }
+      document.getElementById('dashEndDate').onchange = () => {
+        renderExcludeDayChecklist();
+        updateDashboardRangeSummary();
       };
+      document.getElementById('excludeWeekendHoliday').onchange = () => {
+        renderExcludeDayChecklist();
+        updateDashboardRangeSummary();
+      };
+      document.getElementById('checkAllDaysBtn').onclick = () => {
+        const startKey = document.getElementById('dashStartDate').value;
+        const endKey = document.getElementById('dashEndDate').value;
+        const { keys } = enumerateDateKeys(startKey, endKey, 62);
+        keys.forEach(k => manuallyExcludedDates.delete(k));
+        renderExcludeDayChecklist();
+        updateDashboardRangeSummary();
+      };
+      document.getElementById('uncheckAllDaysBtn').onclick = () => {
+        const startKey = document.getElementById('dashStartDate').value;
+        const endKey = document.getElementById('dashEndDate').value;
+        const { keys } = enumerateDateKeys(startKey, endKey, 62);
+        keys.forEach(k => manuallyExcludedDates.add(k));
+        renderExcludeDayChecklist();
+        updateDashboardRangeSummary();
+      };
+      document.getElementById('previewDashboardBtn').onclick = () => generateDashboard('preview');
+      document.getElementById('downloadDashboardBtn').onclick = () => generateDashboard('download');
 
-      // 定型句反映モーダル
       document.getElementById('closeApplySnippetTimeModal').onclick = closeAllModals;
-      document.getElementById('applySnippetPattern').onchange = e => {
-        syncSnippetTimeToPattern(e.target.value);
+      document.getElementById('applySnippetTarget').onchange = () => {
+        applyDisabledToPair(document.getElementById('applySnippetTarget').value, 'applySnippetStart', 'applySnippetEnd', null, true);
       };
       document.getElementById('applySnippetStart').onchange = () => {
         const sMin = timeStrToMinutes(document.getElementById('applySnippetStart').value);
@@ -2777,10 +3466,11 @@
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
+        applyDisabledToPair(document.getElementById('applySnippetTarget').value, 'applySnippetStart', 'applySnippetEnd', null, false);
       };
       document.getElementById('confirmApplySnippetBtn').onclick = () => {
         if (!pendingSnippet) return;
-        const patternKey = document.getElementById('applySnippetPattern').value;
+        const track = document.getElementById('applySnippetTarget').value;
         const start = document.getElementById('applySnippetStart').value;
         const end = document.getElementById('applySnippetEnd').value;
         if (timeStrToMinutes(end) <= timeStrToMinutes(start)) {
@@ -2789,28 +3479,79 @@
         }
         const snipText = pendingSnippet.text;
         const snipColor = pendingSnippet.color;
-        if (addEventRecord(patternKey, { start, end, title: snipText, color: snipColor })) {
-          setActivePattern(patternKey);
+        if (addEventRecord({ track, start, end, title: snipText, color: snipColor })) {
           closeAllModals();
-          showToast(`${getDisplayPatternName(patternKey)}（${start}〜${end}）に「${snipText}」を反映しました`);
+          const tLabel = TRACK_META[track]?.label || track;
+          showToast(`${tLabel}（${start}〜${end}）に「${snipText}」を追加しました`);
         }
       };
 
-      // スケジュール編集モーダル
+      document.getElementById('quickTarget').onchange = () => {
+        refreshAllTimeSelectDisabledStates(true);
+      };
+      document.getElementById('quickStart').onchange = e => {
+        const sMin = timeStrToMinutes(e.target.value);
+        const endEl = document.getElementById('quickEnd');
+        const curEnd = timeStrToMinutes(endEl.value);
+        if (curEnd <= sMin) {
+          endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
+        }
+        applyDisabledToPair(document.getElementById('quickTarget').value, 'quickStart', 'quickEnd', null, false);
+      };
+
+      const submitQuickAdd = () => {
+        const track = document.getElementById('quickTarget').value;
+        const start = document.getElementById('quickStart').value;
+        const end = document.getElementById('quickEnd').value;
+        const titleEl = document.getElementById('quickTitle');
+        if (addEventRecord({ track, start, end, title: titleEl.value })) {
+          titleEl.value = '';
+          const tLabel = TRACK_META[track]?.label || track;
+          showToast(`${tLabel}（${start}〜${end}）に追加しました`);
+        }
+      };
+
+      document.getElementById('quickAddBtn').onclick = submitQuickAdd;
+      document.getElementById('quickTitle').onkeydown = e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitQuickAdd();
+        }
+      };
+
+      document.getElementById('targetDate').onchange = e => switchDate(e.target.value);
+      document.getElementById('todayBtn').onclick = () => switchDate(formatDateKey(new Date()));
+      document.getElementById('prevDayBtn').onclick = () => {
+        const d = new Date(currentDateStr + 'T00:00:00');
+        d.setDate(d.getDate() - 1);
+        switchDate(formatDateKey(d));
+      };
+      document.getElementById('nextDayBtn').onclick = () => {
+        const d = new Date(currentDateStr + 'T00:00:00');
+        d.setDate(d.getDate() + 1);
+        switchDate(formatDateKey(d));
+      };
+
+      document.getElementById('authorName').oninput = renderReportPreview;
+
       document.getElementById('closeEditEventModal').onclick = closeAllModals;
+      document.getElementById('editTarget').onchange = () => {
+        applyDisabledToPair(document.getElementById('editTarget').value, 'editStart', 'editEnd', editingEventId, false);
+      };
       document.getElementById('editStart').onchange = () => {
-        if (!editingPatternKey) return;
         const sMin = timeStrToMinutes(document.getElementById('editStart').value);
         const endEl = document.getElementById('editEnd');
         if (timeStrToMinutes(endEl.value) <= sMin) {
           endEl.value = minutesToTimeStr(Math.min(DAY_END_MIN, sMin + STEP_MINUTES));
         }
+        applyDisabledToPair(document.getElementById('editTarget').value, 'editStart', 'editEnd', editingEventId, false);
       };
       document.getElementById('updateEventBtn').onclick = () => {
-        if (!editingPatternKey || !editingEventId) return;
+        const nextTrack = document.getElementById('editTarget').value;
         const start = document.getElementById('editStart').value;
         const end = document.getElementById('editEnd').value;
         const title = document.getElementById('editTitle').value.trim();
+        const note = document.getElementById('editNote').value.trim();
         if (!title) {
           showToast('内容を入力してください');
           return;
@@ -2819,37 +3560,53 @@
           showToast('終了時刻は開始時刻より後にしてください');
           return;
         }
-        const list = patternsData[editingPatternKey] || [];
-        const target = list.find(item => item.id === editingEventId);
-        if (target) {
-          clearAlarmsForEvent(editingPatternKey, target.id);
-          target.start = start;
-          target.end = end;
-          target.title = title;
-          target.note = document.getElementById('editNote').value.trim();
-          target.color = editingEventColor;
+
+        const oldList = getTrackEvents(editingEventTrack);
+        const existing = oldList.find(item => item.id === editingEventId);
+        if (existing) {
+          clearAlarmsForEvent(editingEventTrack, existing.id);
+          const updatedItem = {
+            ...existing,
+            start,
+            end,
+            title,
+            note,
+            color: editingEventColor
+          };
+          if (nextTrack === editingEventTrack) {
+            setTrackEvents(editingEventTrack, oldList.map(item => item.id === editingEventId ? updatedItem : item));
+          } else {
+            setTrackEvents(editingEventTrack, oldList.filter(item => item.id !== editingEventId));
+            setTrackEvents(nextTrack, [...getTrackEvents(nextTrack), updatedItem]);
+          }
         }
-        const updatedKey = editingPatternKey;
+
         saveState();
         closeAllModals();
-        renderTimeline(updatedKey);
+        renderTimeline();
+        renderReportPreview();
+        refreshAllTimeSelectDisabledStates(true);
         checkScheduleAlarms();
         showToast('更新しました');
       };
 
-      // 定型句 エクスポート・インポート
+      document.getElementById('copyReportTextBtn').onclick = () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(buildReportText()).then(() => showToast('日報テキストをコピーしました'));
+        }
+      };
+
       const importFileInput = document.getElementById('importSnippetsFile');
-      document.getElementById('exportSnippetsBtn').onclick = exportAllJson;
+      document.getElementById('exportSnippetsBtn').onclick = exportSnippetsJson;
       document.getElementById('importSnippetsBtn').onclick = () => {
         importFileInput.value = '';
         importFileInput.click();
       };
       importFileInput.onchange = e => {
         const file = e.target.files && e.target.files[0];
-        if (file) importFromFile(file);
+        if (file) importSnippetsFromFile(file);
       };
 
-      // 定型句 追加・編集モーダル
       document.getElementById('snipGroup').oninput = e => renderGroupSuggestions(e.target.value);
       document.getElementById('openAddSnippetBtn').onclick = () => openSnippetModal(null);
       document.getElementById('closeSnippetModal').onclick = () => document.getElementById('snippetModal').classList.remove('show');
