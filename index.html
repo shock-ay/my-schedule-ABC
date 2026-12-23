@@ -35,6 +35,20 @@
       top: 0;
       flex-shrink: 0;
       z-index: 40;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease,
+                  opacity 0.18s ease;
+      overflow: hidden;
+    }
+
+    .side-panel.collapsed {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      border-right-color: transparent;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .panel-header {
@@ -44,11 +58,36 @@
       border-bottom: 2px solid #eef2f7;
       padding-bottom: 10px;
       gap: 6px;
+      min-width: 294px;
+    }
+
+    .panel-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .panel-title {
       font-size: 1rem;
       font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .btn-panel-close {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-panel-close:hover {
+      background: #e2e8f0;
       color: #0f172a;
     }
 
@@ -71,6 +110,7 @@
       gap: 8px;
       min-height: 0;
       overflow: hidden;
+      min-width: 294px;
     }
 
     .panel-footer {
@@ -82,6 +122,7 @@
       gap: 6px;
       flex-shrink: 0;
       flex-wrap: wrap;
+      min-width: 294px;
     }
 
     .io-group {
@@ -329,6 +370,31 @@
       filter: brightness(0.97);
     }
 
+    /* パネル開閉トグルボタン（トップバー用） */
+    .btn-palette-toggle {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-palette-toggle:hover {
+      background: #e2e8f0;
+    }
+    .btn-palette-toggle.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
     /* メインエリア */
     .main-area {
       flex: 1;
@@ -489,7 +555,8 @@
 
     @media (max-width: 1024px) {
       body { flex-direction: column; height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
-      .side-panel { width: 100%; height: 280px; position: static; }
+      .side-panel { width: 100%; height: 300px; position: static; transition: height 0.2s ease, opacity 0.18s ease, padding 0.2s ease; }
+      .side-panel.collapsed { width: 100%; height: 0; padding-top: 0; padding-bottom: 0; border-bottom: none; }
       .main-area { height: auto; overflow: visible; }
       .columns-scroll-wrap { max-height: 620px; flex: none; }
     }
@@ -1333,10 +1400,13 @@
 <body>
 
   <!-- 左サイドパネル（定型句パレット） -->
-  <aside class="side-panel">
+  <aside class="side-panel" id="sidePanel">
     <div class="panel-header">
       <span class="panel-title">定型句パレット</span>
-      <button class="btn-primary-sm" id="openAddSnippetBtn">＋ 素材追加</button>
+      <div class="panel-header-actions">
+        <button class="btn-primary-sm" id="openAddSnippetBtn">＋ 素材追加</button>
+        <button type="button" class="btn-panel-close" id="closeSidePanelBtn" title="定型句パレットを閉じる">◀ 閉じる</button>
+      </div>
     </div>
 
     <div class="panel-body">
@@ -1397,6 +1467,7 @@
 
     <header class="top-bar">
       <div class="date-nav">
+        <button type="button" class="btn-palette-toggle active" id="toggleSidePanelBtn" title="定型句パレットの出し入れ">📋 定型句パレット</button>
         <button class="btn-outline-sm" id="prevDayBtn">◀ 前日</button>
         <input type="date" id="targetDate" class="date-input">
         <button class="btn-outline-sm" id="nextDayBtn">翌日 ▶</button>
@@ -1609,6 +1680,7 @@
     const STORAGE_SNIPPETS = 'gcal_daily_report_snippets_30m_v9';
     const STORAGE_ALARM_A = 'gcal_daily_report_alarm_a_v1';
     const STORAGE_ALARM_B = 'gcal_daily_report_alarm_b_v1';
+    const STORAGE_PANEL_OPEN = 'gcal_daily_report_panel_open_v1';
 
     const TRACK_KEYS = ['day', 'patternA', 'patternB'];
     const ALARM_TRACKS = new Set(['patternA', 'patternB']);
@@ -1648,6 +1720,7 @@
     let snippets = [];
     let alarmEnabledA = true;
     let alarmEnabledB = true;
+    let sidePanelOpen = true;
 
     let currentDateStr = '';
     let pendingSnippet = null;
@@ -1666,6 +1739,22 @@
     const dismissedAlarmKeys = new Set();
     const systemNotifiedKeys = new Set();
     let lastRenderedMinute = -1;
+
+    function applySidePanelState(open) {
+      sidePanelOpen = Boolean(open);
+      const panel = document.getElementById('sidePanel');
+      const toggleBtn = document.getElementById('toggleSidePanelBtn');
+      if (panel) {
+        panel.classList.toggle('collapsed', !sidePanelOpen);
+      }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('active', sidePanelOpen);
+        toggleBtn.textContent = sidePanelOpen ? '📋 定型句パレット' : '📋 定型句パレットを開く';
+      }
+      try {
+        localStorage.setItem(STORAGE_PANEL_OPEN, JSON.stringify(sidePanelOpen));
+      } catch (e) {}
+    }
 
     function isTrackAlarmEnabled(track) {
       if (track === 'patternA') return Boolean(alarmEnabledA);
@@ -2163,20 +2252,47 @@
       return null;
     }
 
-    function applyDisabledToPair(track, startSelectId, endSelectId, excludeEventId = null, autoPickIfCurrentBooked = false) {
+    /* 最後にグレーアウト（予約済み）になっている時間の直後の空き時間を返す */
+    function findNextAvailableSlotAfterBooked(ranges, defaultDuration = STEP_MINUTES) {
+      if (!ranges.length) {
+        return {
+          start: DAY_START_MIN,
+          end: Math.min(DAY_END_MIN, DAY_START_MIN + defaultDuration)
+        };
+      }
+      const maxEnd = Math.max(...ranges.map(r => r.end));
+      const slots = getTenMinuteSlots();
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i];
+        if (s < maxEnd) continue;
+        const e = Math.min(DAY_END_MIN, s + defaultDuration);
+        if (!ranges.some(r => s < r.end && e > r.start)) {
+          return { start: s, end: e };
+        }
+      }
+      // 最後の予約以降に空きがない場合は、最初の空き枠にフォールバック
+      const firstFree = findFirstAvailableSlot(ranges);
+      if (firstFree) {
+        return {
+          start: firstFree.start,
+          end: Math.min(DAY_END_MIN, firstFree.start + defaultDuration)
+        };
+      }
+      return null;
+    }
+
+    function applyDisabledToPair(track, startSelectId, endSelectId, excludeEventId = null, autoPickAfterBooked = false) {
       const startSel = document.getElementById(startSelectId);
       const endSel = document.getElementById(endSelectId);
       if (!startSel || !endSel) return;
 
       const ranges = getBookedRanges(track, excludeEventId);
-      let sMin = timeStrToMinutes(startSel.value);
 
-      if (autoPickIfCurrentBooked && isStartTimeBooked(sMin, ranges)) {
-        const free = findFirstAvailableSlot(ranges);
-        if (free) {
-          sMin = free.start;
-          startSel.value = minutesToTimeStr(free.start);
-          endSel.value = minutesToTimeStr(free.end);
+      if (autoPickAfterBooked) {
+        const nextSlot = findNextAvailableSlotAfterBooked(ranges, STEP_MINUTES);
+        if (nextSlot) {
+          startSel.value = minutesToTimeStr(nextSlot.start);
+          endSel.value = minutesToTimeStr(nextSlot.end);
         }
       }
 
@@ -2310,6 +2426,12 @@
         alarmEnabledB = rawB !== null ? JSON.parse(rawB) : true;
       } catch (e) {
         alarmEnabledB = true;
+      }
+      try {
+        const rawPanel = localStorage.getItem(STORAGE_PANEL_OPEN);
+        sidePanelOpen = rawPanel !== null ? JSON.parse(rawPanel) : true;
+      } catch (e) {
+        sidePanelOpen = true;
       }
 
       if (!snippets.length) {
@@ -2507,7 +2629,6 @@
       document.getElementById('dashboardModal').classList.add('show');
     }
 
-    // 期間ダッシュボード内の日報プレビュー用：その日の予定のみ出力
     function formatDayOnlyReportText(dateKey, dayEvents, author) {
       const fmtLine = e => `・${e.start}〜${e.end} ${e.title}${e.note ? `（${e.note}）` : ''}`;
       return [
@@ -2977,19 +3098,10 @@
       const startSel = document.getElementById('applySnippetStart');
       const endSel = document.getElementById('applySnippetEnd');
       const ranges = getBookedRanges(targetSel.value, null);
+      const nextSlot = findNextAvailableSlotAfterBooked(ranges, 30);
 
-      let sMin = timeStrToMinutes(document.getElementById('quickStart').value);
-      let eMin = timeStrToMinutes(document.getElementById('quickEnd').value);
-
-      if (isStartTimeBooked(sMin, ranges)) {
-        const free = findFirstAvailableSlot(ranges);
-        if (free) {
-          sMin = free.start;
-          eMin = Math.min(DAY_END_MIN, free.start + 30);
-        }
-      } else if (eMin <= sMin) {
-        eMin = Math.min(DAY_END_MIN, sMin + 30);
-      }
+      let sMin = nextSlot ? nextSlot.start : DAY_START_MIN;
+      let eMin = nextSlot ? nextSlot.end : Math.min(DAY_END_MIN, DAY_START_MIN + 30);
 
       sMin = Math.max(DAY_START_MIN, Math.min(sMin, DAY_END_MIN - STEP_MINUTES));
       eMin = Math.max(sMin + STEP_MINUTES, Math.min(eMin, DAY_END_MIN));
@@ -3348,6 +3460,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       populateTimeSelects();
       loadState();
+      applySidePanelState(sidePanelOpen);
       syncAlarmStateUI();
       updateSysNotifyButtonUI();
       currentDateStr = formatDateKey(new Date());
@@ -3357,6 +3470,13 @@
       renderTimeline();
       renderReportPreview();
       refreshAllTimeSelectDisabledStates(true);
+
+      document.getElementById('toggleSidePanelBtn').onclick = () => {
+        applySidePanelState(!sidePanelOpen);
+      };
+      document.getElementById('closeSidePanelBtn').onclick = () => {
+        applySidePanelState(false);
+      };
 
       document.getElementById('toggleReportPopupBtn').onclick = e => {
         e.stopPropagation();
